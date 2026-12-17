@@ -14,29 +14,28 @@
   header img { max-width:520px; width:100%; height:auto; }
   main { max-width:640px; margin:28px auto; padding:0 16px; }
   .carte { background:#fff; border:1px solid var(--ligne); border-radius:16px; padding:28px; box-shadow:0 4px 18px rgba(51,64,79,.06); }
-  .etapes { display:flex; gap:8px; margin-bottom:22px; }
-  .etape { flex:1; text-align:center; font-size:.8rem; font-weight:600; padding:8px 6px; border-radius:999px; background:var(--fond); color:var(--gris); border:1px solid var(--ligne); }
+  .etapes { display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap; }
+  .etape { flex:1; min-width:110px; text-align:center; font-size:.8rem; font-weight:600; padding:8px 6px; border-radius:999px; background:var(--fond); color:var(--gris); border:1px solid var(--ligne); }
   .etape.active { background:var(--bleu); color:#fff; border-color:var(--bleu); }
   .etape.fait { background:#e7f6ec; color:var(--vert); border-color:#c9ebd4; }
   h1 { font-size:1.45rem; margin:0 0 10px; }
+  h2.sous-titre { font-size:1.02rem; margin:22px 0 8px; }
   p { line-height:1.6; margin:0 0 14px; }
   .petit { color:var(--gris); font-size:.92rem; }
-  h2.sous-titre { font-size:1.02rem; margin:22px 0 8px; color:var(--encre); }
   ol.parcours { margin:0 0 6px; padding-left:20px; line-height:1.65; }
   ol.parcours li { margin-bottom:8px; }
-  ul.conseils { margin:0 0 18px; padding-left:20px; line-height:1.7; color:var(--encre); }
+  ul.conseils { margin:0 0 18px; padding-left:20px; line-height:1.7; }
   button { font:inherit; font-weight:600; font-size:1.05rem; padding:14px 28px; border:0; border-radius:10px; cursor:pointer; background:var(--bleu); color:#fff; width:100%; }
   button:hover { background:var(--bleu2); }
-  button.sec { background:#fff; color:var(--encre); border:1px solid var(--ligne); font-weight:500; font-size:.95rem; padding:10px 18px; width:auto; }
   button:disabled { opacity:.55; cursor:default; }
-  .direct { margin-top:18px; padding:14px; border-radius:12px; background:var(--fond); border:1px solid var(--ligne); display:none; }
+  .direct { margin-top:4px; padding:18px 14px; border-radius:12px; background:var(--fond); border:1px solid var(--ligne); display:none; }
   .direct.on { display:block; }
   .onde { display:flex; gap:4px; align-items:center; justify-content:center; height:40px; margin-bottom:8px; }
   .onde span { width:5px; border-radius:3px; background:var(--bleu); animation:o 1s ease-in-out infinite; }
   .onde span:nth-child(2){animation-delay:.1s}.onde span:nth-child(3){animation-delay:.2s}.onde span:nth-child(4){animation-delay:.3s}.onde span:nth-child(5){animation-delay:.4s}
   @keyframes o { 0%,100%{height:8px} 50%{height:34px} }
-  #sous { text-align:center; font-weight:500; min-height:1.4em; }
-  #statut { text-align:center; color:var(--gris); font-size:.9rem; margin-top:6px; }
+  #sous { text-align:center; font-weight:500; min-height:1.4em; line-height:1.5; }
+  #statut { text-align:center; color:var(--gris); font-size:.9rem; margin-top:8px; }
   .erreur { color:var(--rouge); font-weight:500; margin-top:12px; }
   .cache { display:none; }
   footer { text-align:center; color:var(--gris); font-size:.8rem; margin:24px 0; }
@@ -46,25 +45,18 @@
 <header><img src="https://assets.cdn.filesafe.space/8tBVoOJybltFfQsjprge/media/663a86eb7924156662d9a0f2.png" alt="SimplyPay · Simplicom · Yes Leads"></header>
 <main>
   <div class="carte">
-    <div class="etapes">
-      <div class="etape active" id="e1">Partie 1 · Français</div>
-      <div class="etape" id="e2">Partie 2 · English</div>
-      <div class="etape" id="e3">Terminé</div>
-    </div>
+    <div class="etapes" id="etapes"></div>
 
     <section id="chargement"><p class="petit">Chargement…</p></section>
 
-    <section id="ecran1" class="cache">
+    <!-- Accueil : textes tirés de la fiche du poste (table « postes » du moteur) -->
+    <section id="accueil" class="cache">
       <h1 id="bonjour">Bienvenue !</h1>
-      <p>Merci d'avoir postulé au poste de <strong>commercial(e) bilingue chez YesLeads</strong>, une entreprise canadienne du groupe Simplicom. Avant de rencontrer notre équipe, nous vous invitons à une courte <strong>pré-entrevue vocale</strong>, que vous pouvez faire dès maintenant, à votre rythme.</p>
-      <p class="petit" style="margin-top:-6px">Thank you for applying! This short voice pre-interview has two parts: French first, then English.</p>
+      <p id="intro"></p>
+      <p class="petit" id="introAutre" style="margin-top:-6px"></p>
 
       <h2 class="sous-titre">Comment ça se passe</h2>
-      <ol class="parcours">
-        <li><strong>Partie 1, en français · environ 10 minutes.</strong> Quelques questions sur votre expérience en vente.</li>
-        <li><strong>Partie 2, en anglais · environ 10 minutes.</strong> Quelques questions, puis une courte mise en situation de vente au téléphone.</li>
-        <li><strong>Notre équipe analyse vos réponses</strong> et vous répond par courriel, que la réponse soit positive ou négative, dans environ deux semaines. Si vous êtes retenu, la prochaine étape est une entrevue avec notre équipe des ressources humaines.</li>
-      </ol>
+      <ol class="parcours" id="parcours"></ol>
 
       <h2 class="sous-titre">Avec qui vous parlez</h2>
       <p>La pré-entrevue se fait avec notre <strong>assistant d'entrevue</strong>, une intelligence artificielle. Parlez-lui naturellement, comme lors d'un appel. La conversation est enregistrée pour que notre équipe de recrutement puisse l'écouter.</p>
@@ -77,27 +69,28 @@
         <li>Prenez votre temps : il n'y a pas de limite pour réfléchir avant de répondre.</li>
       </ul>
       <p class="petit">Quand vous êtes prêt, cliquez sur le bouton et autorisez l'accès au micro.</p>
-      <button id="go1">Commencer la partie 1 (français)</button>
+      <button id="goAccueil">Commencer</button>
     </section>
 
-    <section id="ecran2" class="cache">
-      <h1>Partie 1 terminée, merci !</h1>
-      <p><strong>Partie 2 sur 2 : en anglais, environ 10 minutes.</strong></p>
-      <p class="petit">Part 2 of 2 is in English and takes about ten minutes. Click « Continue » when you are ready.</p>
-      <button id="go2">Continuer · Continue</button>
+    <!-- Transition entre deux parties : seul bouton « Continuer » -->
+    <section id="transition" class="cache">
+      <h1 id="transTitre">Partie terminée, merci !</h1>
+      <p id="transTexte"></p>
+      <p class="petit" id="transAutre"></p>
+      <button id="goTransition">Continuer · Continue</button>
     </section>
 
-    <section id="ecran3" class="cache">
+    <section id="fin" class="cache">
       <h1>Merci ! Thank you!</h1>
-      <p>Votre entrevue est terminée. Notre équipe prendra le temps d'analyser vos réponses et vous répondra par courriel, que la réponse soit positive ou négative. Prévoyez environ deux semaines.</p>
-      <p class="petit">Your interview is complete. Our team will review your answers and get back to you by email within about two weeks.</p>
+      <p id="finTexte"></p>
     </section>
 
-    <section id="ecranErreur" class="cache">
+    <section id="erreurLien" class="cache">
       <h1>Lien non valide</h1>
       <p id="msgErreur">Ce lien d'entrevue n'est pas valide ou a expiré. Utilisez le lien exact reçu dans votre courriel d'invitation. Si le problème persiste, répondez à ce courriel et notre équipe vous aidera.</p>
     </section>
 
+    <!-- Pendant l'entrevue : aucun bouton (standard JP, 17 déc. 2026) -->
     <div class="direct" id="direct">
       <div class="onde"><span></span><span></span><span></span><span></span><span></span></div>
       <div id="sous"></div>
@@ -113,36 +106,74 @@
   const MOTEUR = "https://pmsxbccbtipwjvblclth.supabase.co/functions/v1/entrevue";
   const $ = (id) => document.getElementById(id);
   const q = new URLSearchParams(location.search);
-  const i = q.get("i") || "", c = q.get("c") || "";
-  const lien = i ? { i } : { c };
-  let session = null, partie = 1, finie = false;
+  const lien = {};
+  for (const k of ["i", "c", "p"]) if (q.get(k)) lien[k] = q.get(k);
 
-  const ecran = (id) => ["chargement","ecran1","ecran2","ecran3","ecranErreur"].forEach(e => $(e).classList.toggle("cache", e !== id));
-  const etapes = (n) => ["e1","e2","e3"].forEach((e,k) => { $(e).classList.toggle("active", k+1 === n); $(e).classList.toggle("fait", k+1 < n); });
+  let fiche = null, nb = 0, partie = 1, session = null, finie = false;
+  const ECRANS = ["chargement", "accueil", "transition", "fin", "erreurLien"];
+  const ecran = (id) => ECRANS.forEach(e => $(e).classList.toggle("cache", e !== id));
+
+  function etapes(courante) {
+    const box = $("etapes"); box.innerHTML = "";
+    fiche.parties.forEach((x, k) => {
+      const d = document.createElement("div");
+      d.className = "etape" + (k + 1 === courante ? " active" : k + 1 < courante ? " fait" : "");
+      d.textContent = `Partie ${k + 1} · ${x.label}`; box.appendChild(d);
+    });
+    const f = document.createElement("div");
+    f.className = "etape" + (courante > nb ? " active" : ""); f.textContent = "Terminé"; box.appendChild(f);
+  }
+
+  function montreAccueil(prenom) {
+    $("bonjour").textContent = `Bienvenue, ${prenom} !`;
+    $("intro").innerHTML = fiche.intro_html;
+    $("introAutre").textContent = fiche.intro_autre_langue || "";
+    const ol = $("parcours"); ol.innerHTML = "";
+    fiche.parties.forEach((x) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${x.titre} · environ ${x.duree_min} minutes.</strong> ${x.contenu}`;
+      ol.appendChild(li);
+    });
+    const li = document.createElement("li"); li.innerHTML = fiche.suite_html; ol.appendChild(li);
+    $("goAccueil").textContent = `Commencer la partie 1 (${fiche.parties[0].langue})`;
+    etapes(1); ecran("accueil");
+  }
+
+  function montreTransition(n) {
+    const x = fiche.parties[n - 1];
+    $("transTitre").textContent = `Partie ${n - 1} terminée, merci !`;
+    $("transTexte").innerHTML = `<strong>Partie ${n} sur ${nb} : ${x.titre.replace(/^Partie \d+, /, "")}, environ ${x.duree_min} minutes.</strong> ${x.contenu}`;
+    $("transAutre").textContent = x.transition_html || "";
+    etapes(n); ecran("transition");
+  }
+
+  function montreFin() { $("finTexte").innerHTML = fiche.fin_html; etapes(nb + 1); ecran("fin"); }
 
   async function init() {
     try {
       const r = await fetch(`${MOTEUR}?${new URLSearchParams(lien)}`);
       const d = await r.json();
-      if (!r.ok) { if (d.erreur === "lien_expire") $("msgErreur").textContent = "Ce lien d'entrevue a expiré. Répondez au courriel d'invitation pour en recevoir un nouveau."; return ecran("ecranErreur"); }
-      if (d.partie_suivante === 0) { etapes(3); return ecran("ecran3"); }
-      if (d.partie_suivante === 2) { partie = 2; etapes(2); return ecran("ecran2"); }
-      $("bonjour").textContent = `Bienvenue, ${d.prenom} !`;
-      ecran("ecran1");
-    } catch (e) { ecran("ecranErreur"); }
+      if (!r.ok) {
+        if (d.erreur === "lien_expire") $("msgErreur").textContent = "Ce lien d'entrevue a expiré. Répondez au courriel d'invitation pour en recevoir un nouveau.";
+        return ecran("erreurLien");
+      }
+      fiche = d.poste; nb = fiche.parties.length;
+      if (d.partie_suivante === 0) return montreFin();
+      partie = d.partie_suivante;
+      if (partie === 1) montreAccueil(d.prenom); else montreTransition(partie);
+    } catch (e) { ecran("erreurLien"); }
   }
 
   function finPartie() {
     if (finie) return; finie = true; session = null;
     $("direct").classList.remove("on");
-    if (partie === 1) { partie = 2; etapes(2); ecran("ecran2"); }
-    else { etapes(3); ecran("ecran3"); }
+    if (partie < nb) { partie += 1; montreTransition(partie); } else montreFin();
   }
 
   async function demarre(btn) {
     $("err").textContent = ""; btn.disabled = true; finie = false;
     try {
-      const r = await fetch(MOTEUR, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ ...lien, partie }) });
+      const r = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, partie }) });
       const d = await r.json();
       if (!r.ok || !d.token) throw new Error(d.erreur || "serveur");
       ecran(null); $("direct").classList.add("on"); $("sous").textContent = ""; $("statut").textContent = "Connexion…";
@@ -155,14 +186,14 @@
         onError: (e) => { $("err").textContent = "Un problème technique est survenu. Rechargez la page pour reprendre."; console.error(e); },
       });
     } catch (e) {
-      $("direct").classList.remove("on"); ecran(partie === 1 ? "ecran1" : "ecran2"); btn.disabled = false;
+      $("direct").classList.remove("on"); ecran(partie === 1 ? "accueil" : "transition"); btn.disabled = false;
       $("err").textContent = "Impossible de démarrer l'entrevue. Vérifiez votre connexion et l'accès au micro, puis réessayez.";
       console.error(e);
     }
   }
 
-  $("go1").onclick = () => { partie = 1; demarre($("go1")); };
-  $("go2").onclick = () => { partie = 2; demarre($("go2")); };
+  $("goAccueil").onclick = () => demarre($("goAccueil"));
+  $("goTransition").onclick = () => demarre($("goTransition"));
   init();
 </script>
 </body>
