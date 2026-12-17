@@ -141,6 +141,8 @@
     if (id === "accueil") $("goAccueil").before(cam);
     else if (id === "transition") $("goTransition").before(cam);
     if (id === "fin") arreteCamera();
+    // Déplacer la vidéo dans la page la met en pause : on la relance pour que les captures ne restent pas figées
+    const v = $("video"); if (flux && v.paused) v.play().catch(() => {});
   };
 
   // ---- Caméra
@@ -156,6 +158,7 @@
   function arreteCamera() { clearInterval(minuterie); if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; }
   async function verif() {
     const v = $("video"); if (!flux || !v.videoWidth) return;
+    if (v.paused) { try { await v.play(); } catch (e) {} }
     const w = 480, h = Math.round(v.videoHeight * w / v.videoWidth);
     const c = document.createElement("canvas"); c.width = w; c.height = h;
     c.getContext("2d").drawImage(v, 0, 0, w, h);
