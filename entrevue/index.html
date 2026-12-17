@@ -102,7 +102,6 @@
       <div class="onde"><span></span><span></span><span></span><span></span><span></span></div>
       <div id="sous"></div>
       <div id="statut"></div>
-      <div style="text-align:center;margin-top:12px"><button class="sec" id="stop">Terminer cette partie</button></div>
     </div>
     <div class="erreur" id="err"></div>
   </div>
@@ -164,7 +163,6 @@
 
   $("go1").onclick = () => { partie = 1; demarre($("go1")); };
   $("go2").onclick = () => { partie = 2; demarre($("go2")); };
-  $("stop").onclick = async () => { if (session) { try { await session.endSession(); } catch (e) {} } finPartie(); };
   init();
 </script>
 </body>
