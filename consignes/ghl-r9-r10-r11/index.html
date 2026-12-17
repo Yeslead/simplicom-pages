@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GHL setup – R9 R10 R11</title>
+<style>
+  :root{--ink:#1c2733;--muted:#5b6b7c;--line:#dfe6ee;--blue:#1D99FF;--soft:#F6F9FC;--warn:#fff4e5;--warnline:#f5b14c;}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:16px;margin:20px 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .deadline{background:var(--warn);border-left:4px solid var(--warnline);padding:10px 14px;border-radius:6px;margin:14px 0}
+  code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:14px;word-break:break-all}
+  .mail{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0 14px;white-space:pre-wrap;font-size:15px}
+  table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  a.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:600;margin:4px 8px 4px 0}
+  ul.check{list-style:none;padding-left:0}
+  ul.check li::before{content:"☐ ";font-size:18px}
+  .wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>GHL setup – AI pre-interview (R9, R10, R11)</h1>
+<p class="sub">For Ismail · Recruiting sub-account · Prepared on Dec 17, 2026</p>
+<div class="deadline"><strong>Deadline: Thursday Dec 17, end of day</strong>, so JP can test on Friday before the holiday break. When done, reply in the Teams chat with the <strong>2 new page links</strong> and “done”.</div>
+
+<h2>1. R9 – Commerciaux bilingues YesLeads</h2>
+<h3>1.1 New stage</h3>
+<p>Add <strong>Pré-entrevue IA – débutée</strong> between <em>Pré-entrevue IA – envoyée</em> and <em>Pré-entrevue IA – complétée</em>. Our system moves candidates there automatically when they start the interview, then to “complétée” when they finish. Nothing else to do for these two stages.</p>
+<h3>1.2 Invitation email workflow</h3>
+<p><strong>Trigger:</strong> Pipeline stage changed → pipeline <strong>R9</strong>, stage <strong>Pré-entrevue IA – envoyée</strong>.<br>
+<strong>Action:</strong> send email. The link must be exactly:</p>
+<p><code>https://jobs.simplicom.ca/entrevue/?p=commercial-bilingue&amp;c={{contact.id}}</code></p>
+<p><strong>Subject:</strong> Votre pré-entrevue – YesLeads / Your pre-interview</p>
+<div class="mail">Bonjour {{contact.first_name}}, merci pour votre candidature au poste de commercial(e) bilingue chez YesLeads. La prochaine étape est une courte pré-entrevue vocale en ligne (environ 15 minutes : une partie en français, puis une courte partie en anglais), à faire quand vous voulez, sur ordinateur ou téléphone avec Chrome.
+<strong>Vous avez 5 jours pour la faire</strong> ; après ce délai, le lien ne fonctionnera plus. Une fois commencée, elle doit être terminée en 24 heures.
+L'entrevue est enregistrée, et <strong>votre caméra doit rester activée pendant toute l'entrevue</strong> pour confirmer votre identité. Choisissez un endroit calme et soyez présentable.
+Commencer : [link]
+
+Hello {{contact.first_name}}, thank you for applying. Please complete your short online voice pre-interview within 5 days using the link above. Your camera must stay on during the whole interview.</div>
+
+<h2>2. Two new pipelines: R10 and R11</h2>
+<p>Duplicate R9 (all stages, same names and order, including “débutée”):</p>
+<ul>
+  <li><strong>R10 – Commerciaux francophones YesLeads</strong></li>
+  <li><strong>R11 – Commerciaux anglophones YesLeads</strong></li>
+</ul>
+<h3>2.1 R10 invitation workflow</h3>
+<p><strong>Trigger:</strong> pipeline <strong>R10</strong>, stage <strong>Pré-entrevue IA – envoyée</strong>. Link:</p>
+<p><code>https://jobs.simplicom.ca/entrevue/?p=commercial-francophone&amp;c={{contact.id}}</code></p>
+<p><strong>Objet :</strong> Votre pré-entrevue – YesLeads</p>
+<div class="mail">Bonjour {{contact.first_name}},
+
+Merci pour votre candidature au poste de commercial(e) chez YesLeads. La prochaine étape est une courte pré-entrevue vocale en ligne, à faire quand vous voulez, sur ordinateur ou téléphone avec Chrome. Elle compte environ 10 minutes en français, puis 3 courtes questions en anglais : répondez-y du mieux que vous pouvez, ça nous aide simplement à connaître votre niveau.
+
+<strong>Vous avez 5 jours pour la faire</strong> ; après ce délai, le lien ne fonctionnera plus. Une fois commencée, elle doit être terminée en 24 heures.
+
+L'entrevue est enregistrée, et <strong>votre caméra doit rester activée pendant toute l'entrevue</strong> pour confirmer votre identité. Choisissez un endroit calme et soyez présentable.
+
+Commencer : [lien]</div>
+<h3>2.2 R11 invitation workflow</h3>
+<p><strong>Trigger:</strong> pipeline <strong>R11</strong>, stage <strong>Pré-entrevue IA – envoyée</strong>. Link:</p>
+<p><code>https://jobs.simplicom.ca/entrevue/?p=commercial-anglophone&amp;c={{contact.id}}</code></p>
+<p><strong>Subject:</strong> Your pre-interview – YesLeads</p>
+<div class="mail">Hello {{contact.first_name}},
+
+Thank you for applying for the sales representative position at YesLeads. The next step is a short online voice pre-interview, which you can complete whenever you like, on a computer or a phone using Chrome. It includes a part in English and a part in French: answer the French questions as best you can, it simply helps us understand your level.
+
+<strong>You have 5 days to complete it</strong>; after that, the link will no longer work. Once started, it must be finished within 24 hours.
+
+The interview is recorded, and <strong>your camera must stay on during the whole interview</strong> to confirm your identity. Choose a quiet place and look professional.
+
+Start: [link]</div>
+
+<h2>3. The 3 application pages</h2>
+<h3>3.1 Bilingual page (existing): applytojob-ylc</h3>
+<p><strong>No more rejection.</strong> Route by the language answer:</p>
+<div class="wrap"><table>
+<tr><th>Answer (exact text)</th><th>Goes to</th></tr>
+<tr><td>Yes, I can sell in both languages.</td><td><strong>R9</strong></td></tr>
+<tr><td>I'm comfortable in French, but not English.</td><td><strong>R10</strong></td></tr>
+<tr><td>I'm comfortable in English, but not French.</td><td><strong>R11</strong></td></tr>
+</table></div>
+<p>Turn the automatic rejection email <strong>off</strong> (do not delete it, we may turn it back on later). Keep <code>source_origin</code> as today.</p>
+
+<h3>3.2 Two new pages: French (R10) and English (R11)</h3>
+<p>Ready-to-paste Custom Code, same design as applytojob-ylc:</p>
+<p><a class="btn" href="page-francophone-R10.txt" download>French page code (R10)</a><a class="btn" href="page-anglophone-R11.txt" download>English page code (R11)</a></p>
+<p>For each page:</p>
+<ol>
+  <li>Duplicate <strong>applytojob-ylc</strong>. Suggested names: <code>applytojob-ylc-fr</code> and <code>applytojob-ylc-en</code>.</li>
+  <li>Replace the content of the <strong>Custom Code</strong> element with the file content.</li>
+  <li>In the native GHL form, change the language question options to the <strong>exact</strong> texts below (the script matches them by text).</li>
+  <li>Connect the form: <strong>every</strong> submission goes to <strong>R10</strong> (French page) or <strong>R11</strong> (English page), stage “Candidature Avec CV”. <strong>No answer rejects the candidate.</strong> Save the language answer in a field.</li>
+  <li>Keep the native form labels as they are: the script finds the country field by the word <strong>“Pays”</strong>. Keep <code>source_origin</code>.</li>
+</ol>
+<div class="wrap"><table>
+<tr><th>Page</th><th>Question</th><th>Options (exact text)</th></tr>
+<tr><td>French (R10)</td><td>Êtes-vous à l'aise en anglais ?</td><td>Je ne parle pas anglais<br>Je comprends l'anglais, mais je ne peux pas vendre en anglais<br>Je peux aussi vendre en anglais</td></tr>
+<tr><td>English (R11)</td><td>How comfortable are you in French?</td><td>I don't speak French<br>I understand French, but I can't sell in French<br>I can sell in French too</td></tr>
+</table></div>
+<p>Page rules (already in the code): no mention of remote work or working from home, no amounts.</p>
+
+<h2>4. Checklist</h2>
+<ul class="check">
+  <li>R9: stage “Pré-entrevue IA – débutée” added</li>
+  <li>R9: invitation workflow active</li>
+  <li>R10 and R11 pipelines created (copies of R9)</li>
+  <li>R10 and R11 invitation workflows active</li>
+  <li>applytojob-ylc: routing R9 / R10 / R11, rejection email turned off</li>
+  <li>French page live → R10</li>
+  <li>English page live → R11</li>
+  <li>Reply in Teams with the 2 page links + “done”</li>
+</ul>
+</main>
+</body>
+</html>
