@@ -21,6 +21,9 @@
   h1 { font-size:1.45rem; margin:0 0 10px; }
   p { line-height:1.6; margin:0 0 14px; }
   .petit { color:var(--gris); font-size:.92rem; }
+  h2.sous-titre { font-size:1.02rem; margin:22px 0 8px; color:var(--encre); }
+  ol.parcours { margin:0 0 6px; padding-left:20px; line-height:1.65; }
+  ol.parcours li { margin-bottom:8px; }
   ul.conseils { margin:0 0 18px; padding-left:20px; line-height:1.7; color:var(--encre); }
   button { font:inherit; font-weight:600; font-size:1.05rem; padding:14px 28px; border:0; border-radius:10px; cursor:pointer; background:var(--bleu); color:#fff; width:100%; }
   button:hover { background:var(--bleu2); }
@@ -44,8 +47,8 @@
 <main>
   <div class="carte">
     <div class="etapes">
-      <div class="etape active" id="e1">1 · Français</div>
-      <div class="etape" id="e2">2 · English</div>
+      <div class="etape active" id="e1">Partie 1 · Français</div>
+      <div class="etape" id="e2">Partie 2 · English</div>
       <div class="etape" id="e3">Terminé</div>
     </div>
 
@@ -53,14 +56,28 @@
 
     <section id="ecran1" class="cache">
       <h1 id="bonjour">Bienvenue !</h1>
-      <p>Merci de votre intérêt. Cette première entrevue se fait de vive voix avec notre assistant d'entrevue. Elle comporte deux parties : <strong>environ 10 minutes en français</strong>, puis <strong>environ 10 minutes en anglais</strong>.</p>
+      <p>Merci d'avoir postulé au poste de <strong>commercial(e) bilingue chez YesLeads</strong>, une entreprise canadienne du groupe Simplicom. Avant de rencontrer notre équipe, nous vous invitons à une courte <strong>pré-entrevue vocale</strong>, que vous pouvez faire dès maintenant, à votre rythme.</p>
+      <p class="petit" style="margin-top:-6px">Thank you for applying! This short voice pre-interview has two parts: French first, then English.</p>
+
+      <h2 class="sous-titre">Comment ça se passe</h2>
+      <ol class="parcours">
+        <li><strong>Partie 1, en français · environ 10 minutes.</strong> Quelques questions sur votre expérience en vente.</li>
+        <li><strong>Partie 2, en anglais · environ 10 minutes.</strong> Quelques questions, puis une courte mise en situation de vente au téléphone.</li>
+        <li><strong>Notre équipe analyse vos réponses</strong> et vous répond par courriel, que la réponse soit positive ou négative, dans environ deux semaines. Si vous êtes retenu, la prochaine étape est une entrevue avec notre équipe des ressources humaines.</li>
+      </ol>
+
+      <h2 class="sous-titre">Avec qui vous parlez</h2>
+      <p>La pré-entrevue se fait avec notre <strong>assistant d'entrevue</strong>, une intelligence artificielle. Parlez-lui naturellement, comme lors d'un appel. La conversation est enregistrée pour que notre équipe de recrutement puisse l'écouter.</p>
+
+      <h2 class="sous-titre">Pour bien réussir</h2>
       <ul class="conseils">
-        <li>Installez-vous dans un endroit calme.</li>
-        <li>Utilisez un casque ou des écouteurs si possible.</li>
-        <li>Répondez avec des exemples concrets que vous avez vécus.</li>
+        <li>Installez-vous dans un endroit calme, avec un casque ou des écouteurs si possible.</li>
+        <li>Utilisez un ordinateur ou un téléphone avec un micro, dans Chrome de préférence.</li>
+        <li>Répondez avec des <strong>exemples concrets que vous avez vécus</strong>.</li>
+        <li>Prenez votre temps : il n'y a pas de limite pour réfléchir avant de répondre.</li>
       </ul>
-      <p class="petit">Quand vous êtes prêt, cliquez sur « Commencer » et autorisez l'accès au micro.</p>
-      <button id="go1">Commencer</button>
+      <p class="petit">Quand vous êtes prêt, cliquez sur le bouton et autorisez l'accès au micro.</p>
+      <button id="go1">Commencer la partie 1 (français)</button>
     </section>
 
     <section id="ecran2" class="cache">
@@ -78,7 +95,7 @@
 
     <section id="ecranErreur" class="cache">
       <h1>Lien non valide</h1>
-      <p id="msgErreur">Ce lien d'entrevue n'est pas valide ou a expiré. Si vous pensez qu'il s'agit d'une erreur, répondez au courriel d'invitation.</p>
+      <p id="msgErreur">Ce lien d'entrevue n'est pas valide ou a expiré. Utilisez le lien exact reçu dans votre courriel d'invitation. Si le problème persiste, répondez à ce courriel et notre équipe vous aidera.</p>
     </section>
 
     <div class="direct" id="direct">
