@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrevue · Simplicom Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bleu:#1D99FF; --bleu2:#188bf6; --encre:#33404F; --fond:#F6F9FC; --ligne:#E4EBF3; --gris:#8D9DB2; --vert:#15803d; --rouge:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter', system-ui, sans-serif; background:var(--fond); color:var(--encre); }
+  header { background:#fff; border-bottom:1px solid var(--ligne); padding:18px 16px; text-align:center; }
+  header img { max-width:520px; width:100%; height:auto; }
+  main { max-width:640px; margin:28px auto; padding:0 16px; }
+  .carte { background:#fff; border:1px solid var(--ligne); border-radius:16px; padding:28px; box-shadow:0 4px 18px rgba(51,64,79,.06); }
+  .etapes { display:flex; gap:8px; margin-bottom:22px; }
+  .etape { flex:1; text-align:center; font-size:.8rem; font-weight:600; padding:8px 6px; border-radius:999px; background:var(--fond); color:var(--gris); border:1px solid var(--ligne); }
+  .etape.active { background:var(--bleu); color:#fff; border-color:var(--bleu); }
+  .etape.fait { background:#e7f6ec; color:var(--vert); border-color:#c9ebd4; }
+  h1 { font-size:1.45rem; margin:0 0 10px; }
+  p { line-height:1.6; margin:0 0 14px; }
+  .petit { color:var(--gris); font-size:.92rem; }
+  ul.conseils { margin:0 0 18px; padding-left:20px; line-height:1.7; color:var(--encre); }
+  button { font:inherit; font-weight:600; font-size:1.05rem; padding:14px 28px; border:0; border-radius:10px; cursor:pointer; background:var(--bleu); color:#fff; width:100%; }
+  button:hover { background:var(--bleu2); }
+  button.sec { background:#fff; color:var(--encre); border:1px solid var(--ligne); font-weight:500; font-size:.95rem; padding:10px 18px; width:auto; }
+  button:disabled { opacity:.55; cursor:default; }
+  .direct { margin-top:18px; padding:14px; border-radius:12px; background:var(--fond); border:1px solid var(--ligne); display:none; }
+  .direct.on { display:block; }
+  .onde { display:flex; gap:4px; align-items:center; justify-content:center; height:40px; margin-bottom:8px; }
+  .onde span { width:5px; border-radius:3px; background:var(--bleu); animation:o 1s ease-in-out infinite; }
+  .onde span:nth-child(2){animation-delay:.1s}.onde span:nth-child(3){animation-delay:.2s}.onde span:nth-child(4){animation-delay:.3s}.onde span:nth-child(5){animation-delay:.4s}
+  @keyframes o { 0%,100%{height:8px} 50%{height:34px} }
+  #sous { text-align:center; font-weight:500; min-height:1.4em; }
+  #statut { text-align:center; color:var(--gris); font-size:.9rem; margin-top:6px; }
+  .erreur { color:var(--rouge); font-weight:500; margin-top:12px; }
+  .cache { display:none; }
+  footer { text-align:center; color:var(--gris); font-size:.8rem; margin:24px 0; }
+</style>
+</head>
+<body>
+<header><img src="https://assets.cdn.filesafe.space/8tBVoOJybltFfQsjprge/media/663a86eb7924156662d9a0f2.png" alt="SimplyPay · Simplicom · Yes Leads"></header>
+<main>
+  <div class="carte">
+    <div class="etapes">
+      <div class="etape active" id="e1">1 · Français</div>
+      <div class="etape" id="e2">2 · English</div>
+      <div class="etape" id="e3">Terminé</div>
+    </div>
+
+    <section id="chargement"><p class="petit">Chargement…</p></section>
+
+    <section id="ecran1" class="cache">
+      <h1 id="bonjour">Bienvenue !</h1>
+      <p>Merci de votre intérêt. Cette première entrevue se fait de vive voix avec notre assistant d'entrevue. Elle comporte deux parties : <strong>environ 10 minutes en français</strong>, puis <strong>environ 10 minutes en anglais</strong>.</p>
+      <ul class="conseils">
+        <li>Installez-vous dans un endroit calme.</li>
+        <li>Utilisez un casque ou des écouteurs si possible.</li>
+        <li>Répondez avec des exemples concrets que vous avez vécus.</li>
+      </ul>
+      <p class="petit">Quand vous êtes prêt, cliquez sur « Commencer » et autorisez l'accès au micro.</p>
+      <button id="go1">Commencer</button>
+    </section>
+
+    <section id="ecran2" class="cache">
+      <h1>Partie 1 terminée, merci !</h1>
+      <p><strong>Partie 2 sur 2 : en anglais, environ 10 minutes.</strong></p>
+      <p class="petit">Part 2 of 2 is in English and takes about ten minutes. Click « Continue » when you are ready.</p>
+      <button id="go2">Continuer · Continue</button>
+    </section>
+
+    <section id="ecran3" class="cache">
+      <h1>Merci ! Thank you!</h1>
+      <p>Votre entrevue est terminée. Notre équipe prendra le temps d'analyser vos réponses et vous répondra par courriel, que la réponse soit positive ou négative. Prévoyez environ deux semaines.</p>
+      <p class="petit">Your interview is complete. Our team will review your answers and get back to you by email within about two weeks.</p>
+    </section>
+
+    <section id="ecranErreur" class="cache">
+      <h1>Lien non valide</h1>
+      <p id="msgErreur">Ce lien d'entrevue n'est pas valide ou a expiré. Si vous pensez qu'il s'agit d'une erreur, répondez au courriel d'invitation.</p>
+    </section>
+
+    <div class="direct" id="direct">
+      <div class="onde"><span></span><span></span><span></span><span></span><span></span></div>
+      <div id="sous"></div>
+      <div id="statut"></div>
+      <div style="text-align:center;margin-top:12px"><button class="sec" id="stop">Terminer cette partie</button></div>
+    </div>
+    <div class="erreur" id="err"></div>
+  </div>
+  <footer>Simplicom Group · Laval (Québec), Canada</footer>
+</main>
+
+<script type="module">
+  import { Conversation } from "https://simplicom.crew.talkpush.com/sdk/v1/interview-api.js";
+  const MOTEUR = "https://pmsxbccbtipwjvblclth.supabase.co/functions/v1/entrevue";
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const i = q.get("i") || "", c = q.get("c") || "";
+  const lien = i ? { i } : { c };
+  let session = null, partie = 1, finie = false;
+
+  const ecran = (id) => ["chargement","ecran1","ecran2","ecran3","ecranErreur"].forEach(e => $(e).classList.toggle("cache", e !== id));
+  const etapes = (n) => ["e1","e2","e3"].forEach((e,k) => { $(e).classList.toggle("active", k+1 === n); $(e).classList.toggle("fait", k+1 < n); });
+
+  async function init() {
+    try {
+      const r = await fetch(`${MOTEUR}?${new URLSearchParams(lien)}`);
+      const d = await r.json();
+      if (!r.ok) { if (d.erreur === "lien_expire") $("msgErreur").textContent = "Ce lien d'entrevue a expiré. Répondez au courriel d'invitation pour en recevoir un nouveau."; return ecran("ecranErreur"); }
+      if (d.partie_suivante === 0) { etapes(3); return ecran("ecran3"); }
+      if (d.partie_suivante === 2) { partie = 2; etapes(2); return ecran("ecran2"); }
+      $("bonjour").textContent = `Bienvenue, ${d.prenom} !`;
+      ecran("ecran1");
+    } catch (e) { ecran("ecranErreur"); }
+  }
+
+  function finPartie() {
+    if (finie) return; finie = true; session = null;
+    $("direct").classList.remove("on");
+    if (partie === 1) { partie = 2; etapes(2); ecran("ecran2"); }
+    else { etapes(3); ecran("ecran3"); }
+  }
+
+  async function demarre(btn) {
+    $("err").textContent = ""; btn.disabled = true; finie = false;
+    try {
+      const r = await fetch(MOTEUR, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ ...lien, partie }) });
+      const d = await r.json();
+      if (!r.ok || !d.token) throw new Error(d.erreur || "serveur");
+      ecran(null); $("direct").classList.add("on"); $("sous").textContent = ""; $("statut").textContent = "Connexion…";
+      session = await Conversation.startSession({
+        conversationToken: d.token,
+        onConnect: () => { $("statut").textContent = "Entrevue en cours · parlez naturellement"; },
+        onDisconnect: () => finPartie(),
+        onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") finPartie(); },
+        onMessage: (m) => { if ((m?.source || m?.role) !== "user") $("sous").textContent = m?.message ?? ""; },
+        onError: (e) => { $("err").textContent = "Un problème technique est survenu. Rechargez la page pour reprendre."; console.error(e); },
+      });
+    } catch (e) {
+      $("direct").classList.remove("on"); ecran(partie === 1 ? "ecran1" : "ecran2"); btn.disabled = false;
+      $("err").textContent = "Impossible de démarrer l'entrevue. Vérifiez votre connexion et l'accès au micro, puis réessayez.";
+      console.error(e);
+    }
+  }
+
+  $("go1").onclick = () => { partie = 1; demarre($("go1")); };
+  $("go2").onclick = () => { partie = 2; demarre($("go2")); };
+  $("stop").onclick = async () => { if (session) { try { await session.endSession(); } catch (e) {} } finPartie(); };
+  init();
+</script>
+</body>
+</html>
