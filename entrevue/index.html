@@ -76,7 +76,7 @@
       <ul class="conseils">
         <li>Installez-vous dans un endroit calme, avec un casque ou des écouteurs si possible.</li>
         <li>Utilisez un ordinateur ou un téléphone avec un micro, dans Chrome de préférence.</li>
-        <li><strong>Votre caméra doit être activée</strong> : des photos sont prises pendant l'entrevue pour confirmer votre identité. Soyez présentable.</li>
+        <li><strong>Votre caméra doit rester activée pendant toute l'entrevue</strong> : elle sert à confirmer votre identité. Soyez présentable.</li>
         <li>Répondez avec des <strong>exemples concrets que vous avez vécus</strong>.</li>
         <li>Prenez votre temps : il n'y a pas de limite pour réfléchir avant de répondre.</li>
       </ul>
@@ -104,7 +104,7 @@
       <p id="msgErreur">Ce lien d'entrevue n'est pas valide ou a expiré. Utilisez le lien exact reçu dans votre courriel d'invitation. Si le problème persiste, répondez à ce courriel et notre équipe vous aidera.</p>
     </section>
 
-    <!-- Caméra obligatoire : photos de vérification d'identité (une au départ, puis aux 2 minutes) -->
+    <!-- Caméra obligatoire -->
     <div class="camera cache" id="camera">
       <video id="video" autoplay playsinline muted></video>
       <p class="ok">Caméra activée ✓</p>
@@ -143,7 +143,7 @@
     if (id === "fin") arreteCamera();
   };
 
-  // ---- Caméra et photos
+  // ---- Caméra
   async function activeCamera() {
     try {
       flux = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, facingMode: "user" }, audio: false });
@@ -154,7 +154,7 @@
     }
   }
   function arreteCamera() { clearInterval(minuterie); if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; }
-  async function photo() {
+  async function verif() {
     const v = $("video"); if (!flux || !v.videoWidth) return;
     const w = 480, h = Math.round(v.videoHeight * w / v.videoWidth);
     const c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -235,7 +235,7 @@
       ecran(null); $("direct").classList.add("on"); $("sous").textContent = ""; $("statut").textContent = "Connexion…";
       session = await Conversation.startSession({
         conversationToken: d.token,
-        onConnect: () => { $("statut").textContent = "Entrevue en cours · parlez naturellement"; photo(); clearInterval(minuterie); minuterie = setInterval(photo, 120000); },
+        onConnect: () => { $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000); },
         onDisconnect: () => finPartie(),
         onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") finPartie(); },
         onMessage: (m) => { if ((m?.source || m?.role) !== "user") $("sous").textContent = m?.message ?? ""; },
