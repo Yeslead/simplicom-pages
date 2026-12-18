@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calibrage · Simplicom Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bleu:#1D99FF; --bleu2:#188bf6; --encre:#33404F; --fond:#F6F9FC; --ligne:#E4EBF3; --gris:#8D9DB2; --vert:#15803d; --rouge:#b91c1c; --orange:#8a5300; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter', system-ui, sans-serif; background:var(--fond); color:var(--encre); }
+  header { background:#fff; border-bottom:1px solid var(--ligne); padding:14px 16px; text-align:center; }
+  header img { max-width:420px; width:100%; height:auto; }
+  main { max-width:760px; margin:24px auto; padding:0 16px; }
+  .carte { background:#fff; border:1px solid var(--ligne); border-radius:16px; padding:24px; box-shadow:0 4px 18px rgba(51,64,79,.06); margin-bottom:18px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  h2 { font-size:1.08rem; margin:0 0 12px; }
+  p { line-height:1.6; margin:0 0 12px; }
+  .petit { color:var(--gris); font-size:.9rem; }
+  .note { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:12px 0 14px; }
+  .badge { font-weight:700; font-size:1.6rem; background:var(--fond); border:1px solid var(--ligne); border-radius:12px; padding:8px 14px; }
+  .reco { font-weight:600; border-radius:999px; padding:6px 12px; font-size:.92rem; }
+  .reco.oui { background:#e7f6ec; color:var(--vert); } .reco.peut-etre { background:#fff7e6; color:var(--orange); } .reco.non { background:#fdecec; color:var(--rouge); }
+  ul.liste { margin:0 0 14px; padding-left:20px; line-height:1.55; }
+  ul.liste li { margin-bottom:6px; }
+  .cit { color:var(--gris); font-style:italic; }
+  audio { width:100%; margin:4px 0 10px; }
+  details { border:1px solid var(--ligne); border-radius:10px; padding:10px 14px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  .tr p { margin:6px 0; font-size:.93rem; } .tr b { color:var(--bleu2); }
+  .q { margin:0 0 20px; }
+  .q > label.titre { display:block; font-weight:600; margin-bottom:8px; }
+  .choix { display:flex; flex-wrap:wrap; gap:8px; }
+  .choix label { border:1px solid var(--ligne); border-radius:999px; padding:8px 14px; cursor:pointer; font-size:.94rem; background:#fff; }
+  .choix input { display:none; }
+  .choix input:checked + span { color:#fff; }
+  .choix label:has(input:checked) { background:var(--bleu); border-color:var(--bleu); color:#fff; }
+  select, textarea { font:inherit; width:100%; border:1px solid var(--ligne); border-radius:10px; padding:10px 12px; background:#fff; color:var(--encre); }
+  textarea { min-height:90px; resize:vertical; }
+  .dictee { display:flex; gap:8px; align-items:center; margin-top:6px; }
+  button { font:inherit; font-weight:600; border:0; border-radius:10px; cursor:pointer; background:var(--bleu); color:#fff; padding:12px 22px; }
+  button:hover { background:var(--bleu2); }
+  button.sec { background:#fff; color:var(--encre); border:1px solid var(--ligne); padding:8px 14px; font-size:.9rem; }
+  button.sec.ecoute { background:#fdecec; border-color:#f5c2c2; color:var(--rouge); }
+  button:disabled { opacity:.55; cursor:default; }
+  .envoyer { width:100%; font-size:1.05rem; padding:14px; }
+  .erreur { color:var(--rouge); font-weight:500; margin-top:10px; }
+  .ok { color:var(--vert); font-weight:600; }
+  .cache { display:none; }
+  footer { text-align:center; color:var(--gris); font-size:.8rem; margin:24px 0; }
+</style>
+</head>
+<body>
+<header><img src="https://assets.cdn.filesafe.space/8tBVoOJybltFfQsjprge/media/663a86eb7924156662d9a0f2.png" alt="SimplyPay · Simplicom · Yes Leads"></header>
+<main>
+  <div id="chargement" class="carte"><p>Chargement…</p></div>
+  <div id="invalide" class="carte cache"><h1>Lien non valide</h1><p>Ce lien de calibrage n'existe pas. Utilisez le lien de la note dans la fiche GoHighLevel du candidat.</p></div>
+
+  <div id="contenu" class="cache">
+    <div class="carte">
+      <p class="petit">Calibrage de la note Claude · <span id="poste"></span></p>
+      <h1 id="candidat"></h1>
+      <div class="note"><span class="badge" id="noteClaude"></span><span class="reco" id="reco"></span></div>
+      <p class="petit" id="langues"></p>
+      <p id="resume"></p>
+      <h2>Forces</h2><ul class="liste" id="forces"></ul>
+      <h2>Signaux d'alarme</h2><ul class="liste" id="alarmes"></ul>
+      <h2>Pourquoi cette note</h2><p id="justif"></p>
+      <p class="petit" id="deja"></p>
+    </div>
+
+    <div class="carte">
+      <h2>Écouter l'entrevue</h2>
+      <div id="ecoute"></div>
+      <div id="transcriptions"></div>
+    </div>
+
+    <form id="form" class="carte">
+      <h2>Votre évaluation</h2>
+      <p class="petit">Répondez après avoir écouté (au moins en partie) l'enregistrement. Pour les réponses libres, cliquez sur 🎤 et parlez : le texte s'écrit tout seul (Chrome).</p>
+
+      <div class="q"><label class="titre">Qui évalue ?</label>
+        <div class="choix" data-nom="evaluateur"><label><input type="radio" name="evaluateur" value="Maryam"><span>Maryam</span></label><label><input type="radio" name="evaluateur" value="Jean-Paul"><span>Jean-Paul</span></label><label><input type="radio" name="evaluateur" value="Lynda"><span>Lynda</span></label></div></div>
+
+      <div class="q"><label class="titre">1. Votre décision : entrevue finale ?</label>
+        <div class="choix"><label><input type="radio" name="decision" value="oui"><span>Oui</span></label><label><input type="radio" name="decision" value="peut-etre"><span>Peut-être</span></label><label><input type="radio" name="decision" value="non"><span>Non</span></label></div></div>
+
+      <div class="q"><label class="titre" for="note">2. Votre note sur 10</label>
+        <select id="note" name="note"><option value="">Choisir…</option></select></div>
+
+      <div class="q"><label class="titre">3. Capacité à vendre en français</label>
+        <div class="choix"><label><input type="radio" name="francais_vente" value="insuffisant"><span>Insuffisant</span></label><label><input type="radio" name="francais_vente" value="correct"><span>Correct</span></label><label><input type="radio" name="francais_vente" value="bon"><span>Bon</span></label><label><input type="radio" name="francais_vente" value="excellent"><span>Excellent</span></label></div></div>
+
+      <div class="q"><label class="titre">4. Capacité à vendre en anglais</label>
+        <div class="choix"><label><input type="radio" name="anglais_vente" value="insuffisant"><span>Insuffisant</span></label><label><input type="radio" name="anglais_vente" value="correct"><span>Correct</span></label><label><input type="radio" name="anglais_vente" value="bon"><span>Bon</span></label><label><input type="radio" name="anglais_vente" value="excellent"><span>Excellent</span></label></div></div>
+
+      <div class="q"><label class="titre">5. Les exemples étaient-ils crédibles et vécus ?</label>
+        <div class="choix"><label><input type="radio" name="credibilite" value="oui"><span>Oui</span></label><label><input type="radio" name="credibilite" value="en partie"><span>En partie</span></label><label><input type="radio" name="credibilite" value="non"><span>Non (inventé ou vague)</span></label></div></div>
+
+      <div class="q"><label class="titre">6. La simulation de vente</label>
+        <div class="choix"><label><input type="radio" name="simulation" value="faible"><span>Faible</span></label><label><input type="radio" name="simulation" value="moyenne"><span>Moyenne</span></label><label><input type="radio" name="simulation" value="bonne"><span>Bonne</span></label><label><input type="radio" name="simulation" value="excellente"><span>Excellente</span></label></div></div>
+
+      <div class="q"><label class="titre" for="convainc_inquiete">7. Ce qui vous a le plus convaincu ou inquiété</label>
+        <textarea id="convainc_inquiete" name="convainc_inquiete"></textarea>
+        <div class="dictee"><button type="button" class="sec micro" data-cible="convainc_inquiete">🎤 Dicter</button></div></div>
+
+      <div class="q"><label class="titre">8. La note de Claude est…</label>
+        <div class="choix"><label><input type="radio" name="avis_note_claude" value="trop haute"><span>Trop haute</span></label><label><input type="radio" name="avis_note_claude" value="juste"><span>Juste</span></label><label><input type="radio" name="avis_note_claude" value="trop basse"><span>Trop basse</span></label></div>
+        <p class="petit" style="margin-top:10px">Pourquoi ? Qu'est-ce que Claude a mal vu, ou bien vu ?</p>
+        <textarea id="commentaire_note_claude" name="commentaire_note_claude"></textarea>
+        <div class="dictee"><button type="button" class="sec micro" data-cible="commentaire_note_claude">🎤 Dicter</button></div></div>
+
+      <button type="submit" class="envoyer" id="envoyer">Envoyer mon évaluation</button>
+      <p class="erreur" id="err"></p>
+    </form>
+
+    <div id="merci" class="carte cache"><h2 class="ok">Merci, c'est enregistré.</h2><p>Votre évaluation est ajoutée à la fiche du candidat dans GoHighLevel et servira à calibrer les prochaines notes de Claude.</p></div>
+  </div>
+</main>
+<footer>Simplicom · SimplyPay · YesLeads — usage interne</footer>
+
+<script>
+  const API = "https://pmsxbccbtipwjvblclth.supabase.co/functions/v1/calibrage";
+  const $ = (id) => document.getElementById(id);
+  const e = new URLSearchParams(location.search).get("e") || "";
+  const RECOS = { "oui": "Entrevue finale : oui", "peut-etre": "Entrevue finale : peut-être", "non": "Entrevue finale : non" };
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  for (let n = 10; n >= 0; n--) { const o = document.createElement("option"); o.value = n; o.textContent = n + " / 10"; $("note").appendChild(o); }
+
+  async function charger() {
+    try {
+      const r = await fetch(API + "?e=" + encodeURIComponent(e));
+      const d = await r.json();
+      if (!r.ok) throw new Error();
+      const v = d.evaluation, det = v.detail || {};
+      $("candidat").textContent = d.candidat;
+      $("poste").textContent = d.poste;
+      $("noteClaude").textContent = String(v.note).replace(".", ",") + " / 10";
+      $("reco").textContent = RECOS[v.recommandation] || v.recommandation;
+      $("reco").className = "reco " + v.recommandation;
+      $("langues").textContent = "Vendre en français : " + v.francais_vente + " · Vendre en anglais : " + v.anglais_vente;
+      $("resume").textContent = det.resume || "";
+      const li = (x) => "<li>" + esc(x.point) + (x.citation ? ' <span class="cit">« ' + esc(x.citation) + " »</span>" : "") + "</li>";
+      $("forces").innerHTML = (det.forces || []).map(li).join("") || "<li>(aucune)</li>";
+      $("alarmes").innerHTML = (det.signaux_alarme || []).map(li).join("") || "<li>(aucun)</li>";
+      $("justif").textContent = det.justification || "";
+      if (d.calibrations.length) $("deja").textContent = "Déjà évalué par : " + d.calibrations.map((c) => c.evaluateur + " (" + (c.note ?? "—") + "/10)").join(", ");
+      $("ecoute").innerHTML = d.ecoute.length ? d.ecoute.map((a) => "<p class=\"petit\">" + esc(a.nom.replace(/^pre-entrevue-/, "").replace(/\.\w+$/, "")) + "</p><audio controls preload=\"none\" src=\"" + esc(a.url) + "\"></audio>").join("") : '<p class="petit">Enregistrement non disponible.</p>';
+      $("transcriptions").innerHTML = d.transcriptions.map((t) => "<details><summary>Transcription — partie " + t.partie + " (" + esc(t.label) + ")" + (t.niveau ? " · niveau Talkpush " + esc(t.niveau) : "") + "</summary><div class=\"tr\">" + t.lignes.map((l) => "<p><b>" + l.qui + " :</b> " + esc(l.texte) + "</p>").join("") + "</div></details>").join("");
+      $("chargement").classList.add("cache"); $("contenu").classList.remove("cache");
+    } catch (x) {
+      $("chargement").classList.add("cache"); $("invalide").classList.remove("cache");
+    }
+  }
+
+  // Dictée vocale (Chrome)
+  const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let actif = null;
+  document.querySelectorAll(".micro").forEach((b) => {
+    if (!Reco) { b.disabled = true; b.textContent = "🎤 Dictée non disponible (utilisez Chrome)"; return; }
+    b.onclick = () => {
+      if (actif) { actif.stop(); return; }
+      const zone = $(b.dataset.cible), base = zone.value ? zone.value.trimEnd() + " " : "";
+      const r = new Reco(); r.lang = "fr-CA"; r.continuous = true; r.interimResults = true;
+      let final = "";
+      r.onresult = (ev) => {
+        let provisoire = "";
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          if (ev.results[i].isFinal) final += ev.results[i][0].transcript; else provisoire += ev.results[i][0].transcript;
+        }
+        zone.value = base + final + provisoire;
+      };
+      r.onend = () => { actif = null; b.classList.remove("ecoute"); b.textContent = "🎤 Dicter"; };
+      r.start(); actif = r; b.classList.add("ecoute"); b.textContent = "⏹ Arrêter la dictée";
+    };
+  });
+
+  $("form").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const f = new FormData($("form"));
+    const corps = { e };
+    for (const [k, v] of f.entries()) corps[k] = v;
+    if (!corps.evaluateur) { $("err").textContent = "Indiquez qui évalue."; return; }
+    $("envoyer").disabled = true; $("err").textContent = "";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+      if (!r.ok) throw new Error();
+      $("form").classList.add("cache"); $("merci").classList.remove("cache"); window.scrollTo(0, document.body.scrollHeight);
+    } catch (x) {
+      $("err").textContent = "L'envoi n'a pas fonctionné. Réessayez dans un instant.";
+      $("envoyer").disabled = false;
+    }
+  };
+
+  if (/^[0-9a-f-]{36}$/i.test(e)) charger(); else { $("chargement").classList.add("cache"); $("invalide").classList.remove("cache"); }
+</script>
+</body>
+</html>
