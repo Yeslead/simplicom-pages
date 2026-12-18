@@ -1,0 +1,1401 @@
+<!-- =====================================================================
+     YES LEADS — PAGE CARRIÈRES / CAREERS PAGE  (v3 — built on the older working script)
+     English-speaking sales reps (R11) · English required, French = a plus · 3-step form · no salary amount
+     Paste EVERYTHING in this file into a single GHL "Custom Code" element
+     on the same funnel page that contains the NEW native GHL form
+     (Prénom, Nom, Email, Téléphone, Pays de résidence, question langues, CV).
+     The native form stays on the page but is hidden by the script; the
+     visitor fills the 3-step form below, which copies into the native one.
+     Self-contained: HTML + CSS + vanilla JS. No build, no libraries.
+     Palette: #1D99FF / #F6F9FC / white / navy — Font: DM Sans
+     ===================================================================== -->
+
+<div id="lp-root">
+
+  <!-- ================= HERO ================= -->
+  <header class="lp-hero">
+    <div class="lp-hero__glow" aria-hidden="true"></div>
+    <div class="lp-wrap">
+      <span class="lp-pill rv">Careers</span>
+      <h1 class="lp-h1 rv rv-d1" lang="en">Sales Representative<br>at <span class="lp-h1__accent">Yes Leads<i></i></span></h1>
+
+      <div class="lp-req rv rv-d1" role="note">
+        <strong>English required · French is a plus</strong>
+      </div>
+
+      <div class="lp-intro rv rv-d2">
+        <p>Yes Leads is a marketing company that helps Canadian businesses find <mark>new customers</mark>. We're looking for English-speaking sales representatives to join the team, during Montréal business hours.</p>
+      </div>
+      <div class="lp-cta-row rv rv-d3">
+        <a href="#apply" class="lp-cta">Apply
+          <span class="lp-cta__ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <span class="lp-cta-hint">2 minutes · CV required</span>
+      </div>
+
+      <div class="lp-stats rv rv-d4">
+        <div class="lp-stat">
+          <div class="lp-stat__num">English</div>
+          <div class="lp-stat__lbl">Required · French is a plus</div>
+        </div>
+        <div class="lp-stat">
+          <div class="lp-stat__num">Salary</div>
+          <div class="lp-stat__lbl">Fixed base from month one of training</div>
+        </div>
+        <div class="lp-stat">
+          <div class="lp-stat__num">Commissions</div>
+          <div class="lp-stat__lbl">Uncapped</div>
+        </div>
+        <div class="lp-stat">
+          <div class="lp-stat__num">Montréal</div>
+          <div class="lp-stat__lbl">Business hours</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= WHO WE ARE ================= -->
+  <section class="lp-section lp-manifesto">
+    <div class="lp-wrap lp-wrap--narrow">
+      <div class="lp-eyebrow rv"><b>01</b> Who we are</div>
+      <p class="lp-lead rv">Yes Leads helps Canadian businesses <strong>find new customers</strong>.</p>
+      <p class="lp-body rv">Advanced strategies and data analysis that connect businesses with their ideal market — and generate high-quality leads that drive results.</p>
+      <div class="lp-callout rv">
+        <p>You join a team where ideas count and <strong>your work gets noticed</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE ROLE ================= -->
+  <section class="lp-section lp-section--soft">
+    <div class="lp-wrap">
+      <div class="lp-eyebrow rv"><b>02</b> The role</div>
+      <div class="lp-cogrid">
+        <article class="lp-co rv">
+          <span class="lp-co__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2"/><path d="M3 13h18" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <h3>Sales Representative</h3>
+          <div class="lp-co__tag">Yes Leads · Montréal business hours</div>
+          <p>You're part of the Yes Leads sales team, which helps Canadian businesses find new customers.</p>
+        </article>
+        <article class="lp-co rv rv-d1">
+          <span class="lp-co__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 1 1 18-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Languages</h3>
+          <div class="lp-co__tag">English required</div>
+          <p><strong>English: required.</strong> You must be able to sell in English. <strong>French: a plus.</strong> Part of our training and our team work in French, so understanding French is a real advantage.</p>
+        </article>
+        <article class="lp-co rv rv-d2">
+          <span class="lp-co__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.8 0 2.5 5 1.2 5 3.7 0 1.1-1.1 1.8-2.5 1.8-1.2 0-2.2-.5-2.7-1.4M12 6v2m0 8v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Compensation</h3>
+          <div class="lp-co__tag">Fixed base + commissions</div>
+          <p>Fixed base salary from the first month of training, above the local market, plus uncapped commissions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DARK BAND ================= -->
+  <section class="lp-filter">
+    <div class="lp-filter__glow" aria-hidden="true"></div>
+    <div class="lp-wrap">
+      <h2 class="lp-filter__title rv">What we <span>look for.</span></h2>
+      <p class="lp-filter__lead rv rv-d1">For this role, what matters most is how you work.</p>
+      <div class="lp-filter__traits rv rv-d2">
+        <div class="lp-trait"><span>English sales skills</span><p>You can prospect, convince and close in English. Understand French? That's a plus.</p></div>
+        <div class="lp-trait"><span>Initiative</span><p>You don't wait to be told what to do.</p></div>
+        <div class="lp-trait"><span>Team spirit</span><p>We move forward together, and win together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPLICATION FORM ================= -->
+  <section class="lp-formsec" id="apply">
+    <div class="lp-formsec__glow" aria-hidden="true"></div>
+    <div class="lp-wrap">
+      <div class="lp-formhead">
+        <span class="lp-pill lp-pill--dark rv">Application</span>
+        <h2 class="rv rv-d1">Ready to<br>join us?</h2>
+        <p class="rv rv-d2">3 steps — under 2 minutes.</p>
+      </div>
+
+      <div id="gfm-app" class="rv rv-d2">
+        <div class="gfm-card">
+
+          <!-- Progress -->
+          <div class="gfm-progress">
+            <div class="gfm-progress__row">
+              <span class="gfm-progress__label">Step <span id="gfm-step-num">1</span> / <span id="gfm-step-total">3</span></span>
+              <span class="gfm-progress__pct" id="gfm-step-pct">33%</span>
+            </div>
+            <div class="gfm-progress__track"><div class="gfm-progress__bar" id="gfm-bar"></div></div>
+          </div>
+
+          <!-- STEP 1 — languages (single choice, auto-advances).
+               data-value must match the GHL question's options (same text). -->
+          <section class="gfm-step is-active" data-step="1">
+            <h2 class="gfm-q" id="gfm-lang-q" tabindex="-1">How comfortable are you in French?</h2>
+            <div class="gfm-options" data-q="lang" role="radiogroup" aria-labelledby="gfm-lang-q" aria-describedby="gfm-err-lang">
+              <button type="button" class="gfm-opt" role="radio" aria-checked="false" data-value="I don't speak French"><span class="gfm-opt__dot"></span><span class="gfm-opt__txt">I don't speak French</span></button>
+              <button type="button" class="gfm-opt" role="radio" aria-checked="false" data-value="I understand French, but I can't sell in French"><span class="gfm-opt__dot"></span><span class="gfm-opt__txt">I understand French, but I can't sell in French</span></button>
+              <button type="button" class="gfm-opt" role="radio" aria-checked="false" data-value="I can sell in French too"><span class="gfm-opt__dot"></span><span class="gfm-opt__txt">I can sell in French too</span></button>
+            </div>
+            <p class="gfm-err" data-err="lang" id="gfm-err-lang"></p>
+          </section>
+
+          <!-- STEP 2 — details + country of residence -->
+          <section class="gfm-step" data-step="2">
+            <h2 class="gfm-q" id="gfm-contact-q" tabindex="-1">Your details</h2>
+            <p class="gfm-sub">Tell us who you are.</p>
+
+            <div class="gfm-grid">
+              <div class="gfm-field">
+                <label for="gfm-first">First name <span class="gfm-req">*</span></label>
+                <input type="text" id="gfm-first" autocomplete="given-name" placeholder="John" aria-describedby="gfm-err-first">
+                <p class="gfm-err" data-err="first" id="gfm-err-first"></p>
+              </div>
+              <div class="gfm-field">
+                <label for="gfm-last">Last name <span class="gfm-req">*</span></label>
+                <input type="text" id="gfm-last" autocomplete="family-name" placeholder="Smith" aria-describedby="gfm-err-last">
+                <p class="gfm-err" data-err="last" id="gfm-err-last"></p>
+              </div>
+            </div>
+
+            <div class="gfm-field gfm-field--full">
+              <label for="gfm-email">Email <span class="gfm-req">*</span></label>
+              <input type="email" id="gfm-email" autocomplete="email" placeholder="john@example.com" aria-describedby="gfm-err-email">
+              <p class="gfm-err" data-err="email" id="gfm-err-email"></p>
+            </div>
+
+            <div class="gfm-field gfm-field--full">
+              <label for="gfm-phone">Phone <span class="gfm-req">*</span></label>
+              <input type="tel" id="gfm-phone" autocomplete="tel" placeholder="+15141231234" aria-describedby="gfm-phone-hint gfm-err-phone">
+              <p class="gfm-hint" id="gfm-phone-hint">Include the country code</p>
+              <p class="gfm-err" data-err="phone" id="gfm-err-phone"></p>
+            </div>
+
+            <div class="gfm-field gfm-field--full">
+              <label for="gfm-country">Country of residence <span class="gfm-req">*</span></label>
+              <select id="gfm-country" autocomplete="country-name" aria-describedby="gfm-err-country">
+                <option value="">Select</option>
+                <option value="Maroc">Morocco</option>
+                <option value="Tunisie">Tunisia</option>
+                <option value="Bénin">Benin</option>
+                <option value="Togo">Togo</option>
+                <option value="Sénégal">Senegal</option>
+                <option value="Côte d'Ivoire">Ivory Coast</option>
+                <option value="Autre">Other</option>
+              </select>
+              <p class="gfm-err" data-err="country" id="gfm-err-country"></p>
+            </div>
+
+            <div class="gfm-field gfm-field--full">
+              <label for="gfm-city">City of residence <span class="gfm-req">*</span></label>
+              <input type="text" id="gfm-city" autocomplete="address-level2" placeholder="E.g. Casablanca, Dakar, Tunis" aria-describedby="gfm-err-city">
+              <p class="gfm-err" data-err="city" id="gfm-err-city"></p>
+            </div>
+          </section>
+
+          <!-- STEP 3 — CV -->
+          <section class="gfm-step" data-step="3">
+            <h2 class="gfm-q" id="gfm-cv-q" tabindex="-1">Your CV</h2>
+            <p class="gfm-sub">Last step — attach your CV.</p>
+
+            <div class="gfm-field gfm-field--full">
+              <label id="gfm-cv-lbl" for="gfm-drop">Your CV <span class="gfm-req">*</span></label>
+              <!-- Proxies the REAL native GHL file input (click, keyboard, or drag & drop) -->
+              <button type="button" class="gfm-drop" id="gfm-drop" aria-labelledby="gfm-cv-lbl gfm-drop-title" aria-describedby="gfm-cv-hint gfm-err-cv">
+                <span class="gfm-drop__inner">
+                  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 16a1 1 0 0 1-1-1V7.41L8.7 9.71a1 1 0 1 1-1.4-1.42l4-4a1 1 0 0 1 1.4 0l4 4a1 1 0 1 1-1.4 1.42L13 7.41V15a1 1 0 0 1-1 1Zm-7 1a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+                  <span class="gfm-drop__title" id="gfm-drop-title">Click or drop your CV here</span>
+                  <span class="gfm-drop__hint" id="gfm-cv-hint">PDF, DOC, DOCX</span>
+                </span>
+              </button>
+              <p class="gfm-err" data-err="cv" id="gfm-err-cv" role="alert"></p>
+            </div>
+
+            <p class="gfm-formerr" id="gfm-formerr" role="alert"></p>
+          </section>
+
+          <!-- Navigation -->
+          <div class="gfm-nav">
+            <button type="button" class="gfm-btn gfm-btn--ghost" id="gfm-prev">Back</button>
+            <button type="button" class="gfm-btn gfm-btn--primary" id="gfm-next">Next</button>
+            <button type="button" class="gfm-btn gfm-btn--primary gfm-btn--submit" id="gfm-submit" hidden>
+              <span class="gfm-btn__label">Submit</span>
+              <span class="gfm-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Privacy notice — shown on the step that collects the CV. Links are
+               copied from the GHL form's Privacy/Terms links once those point to real pages. -->
+          <p class="gfm-legal" id="gfm-legal" hidden>Your details and CV go to our team to assess your application.<span id="gfm-legal-links"></span></p>
+
+          <!-- Shown once GHL has accepted the application -->
+          <div class="gfm-done" id="gfm-done" hidden>
+            <span class="gfm-done__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h2 class="gfm-q" id="gfm-done-q" tabindex="-1">Application sent</h2>
+            <p class="gfm-sub">Thank you! Our team will review your application.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="lp-formfoot rv rv-d3">Yes Leads</p>
+    </div>
+  </section>
+
+</div>
+
+<style>
+/* =====================================================================
+   LANDING PAGE — scoped to #lp-root
+   Palette: #1D99FF / #F6F9FC / #FFFFFF / navy — Font: DM Sans
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap');
+
+#lp-root{
+  --blue:#1D99FF;
+  --blue-dark:#0B84EA;
+  --blue-deep:#0668BD;
+  --blue-soft:rgba(29,153,255,.1);
+  --ink:#0B1524;
+  --navy:#0A1626;
+  --navy-2:#0E1E33;
+  --muted:#5C6B7E;
+  --line:#E4EBF3;
+  --soft:#F6F9FC;
+  --white:#FFFFFF;
+  box-sizing:border-box;
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-optical-sizing:auto;
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.65;
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+#lp-root *,#lp-root *::before,#lp-root *::after{box-sizing:border-box;margin:0;padding:0;}
+#lp-root .lp-wrap{max-width:1020px;margin:0 auto;padding:0 24px;position:relative;}
+#lp-root .lp-wrap--narrow{max-width:760px;}
+
+/* ---------- scroll reveal ---------- */
+#lp-root .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.65,.3,1),transform .7s cubic-bezier(.2,.65,.3,1);}
+#lp-root .rv.in{opacity:1;transform:none;}
+#lp-root .rv-d1{transition-delay:.1s;}
+#lp-root .rv-d2{transition-delay:.2s;}
+#lp-root .rv-d3{transition-delay:.3s;}
+#lp-root .rv-d4{transition-delay:.42s;}
+@media (prefers-reduced-motion: reduce){
+  #lp-root .rv{opacity:1 !important;transform:none !important;transition:none !important;}
+}
+
+/* ---------- shared bits ---------- */
+#lp-root .lp-pill{
+  display:inline-block;font-size:.8rem;font-weight:700;color:var(--blue-dark);
+  border:1px solid rgba(29,153,255,.4);background:var(--blue-soft);
+  padding:7px 20px;border-radius:99px;letter-spacing:.03em;
+}
+#lp-root .lp-pill--dark{color:#8FCBFF;border-color:rgba(143,203,255,.35);background:rgba(29,153,255,.14);}
+#lp-root .lp-eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-size:.8rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:26px;
+}
+#lp-root .lp-eyebrow b{font-size:.78rem;font-weight:900;color:var(--blue-deep);letter-spacing:.05em;}
+#lp-root .lp-eyebrow::after{content:"";flex:0 0 56px;height:2px;background:linear-gradient(90deg,var(--blue),transparent);border-radius:2px;}
+#lp-root ::selection{background:var(--blue);color:#fff;}
+
+/* English copy: same message, quieter voice, right under the French */
+#lp-root .lp-en{color:var(--muted);}
+
+/* ---------- hero ---------- */
+#lp-root .lp-hero{position:relative;padding:96px 0 80px;text-align:center;background:var(--white);overflow:hidden;}
+#lp-root .lp-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;opacity:.5;
+  -webkit-mask-image:radial-gradient(900px 560px at 50% 0%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(900px 560px at 50% 0%,#000 30%,transparent 78%);
+}
+#lp-root .lp-hero__glow{
+  position:absolute;left:50%;top:-260px;transform:translateX(-50%);
+  width:920px;height:560px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(29,153,255,.22),transparent 70%);
+  filter:blur(10px);
+}
+#lp-root .lp-hero .lp-pill{margin-bottom:30px;}
+#lp-root .lp-h1{
+  font-weight:1000;font-size:clamp(2.2rem,6.2vw,4.2rem);line-height:1.02;letter-spacing:-.04em;
+  margin:0 auto 16px;
+}
+#lp-root .lp-h1-en{
+  font-weight:800;font-size:clamp(1.1rem,2.6vw,1.55rem);letter-spacing:-.02em;color:var(--muted);
+  margin-bottom:26px;
+}
+#lp-root .lp-h1__accent{position:relative;color:var(--blue);white-space:nowrap;}
+#lp-root .lp-h1__accent i{
+  position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),#7CC4FF);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .8s cubic-bezier(.2,.65,.3,1) .55s;
+  opacity:.35;
+}
+#lp-root .rv.in .lp-h1__accent i{transform:scaleX(1);}
+
+/* language requirement banner — must be impossible to miss */
+#lp-root .lp-req{
+  display:inline-flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--blue-soft);border:2px solid var(--blue);border-radius:18px;
+  padding:14px 28px;margin:0 auto 30px;
+}
+#lp-root .lp-req strong{font-weight:900;font-size:clamp(1.05rem,2.6vw,1.3rem);letter-spacing:-.01em;color:var(--ink);line-height:1.25;}
+#lp-root .lp-req span{font-weight:800;font-size:clamp(.95rem,2.2vw,1.1rem);color:var(--blue-deep);line-height:1.25;}
+
+#lp-root .lp-intro{max-width:58ch;margin:0 auto 38px;}
+#lp-root .lp-intro p{font-size:clamp(1.05rem,2.3vw,1.25rem);font-weight:500;color:#33404F;line-height:1.55;}
+#lp-root .lp-intro p.lp-en{font-size:clamp(.98rem,2vw,1.08rem);margin-top:10px;color:var(--muted);}
+#lp-root .lp-intro mark{
+  background:linear-gradient(180deg,transparent 55%,rgba(29,153,255,.28) 55%);
+  color:var(--ink);font-weight:800;padding:0 2px;
+}
+#lp-root .lp-cta-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:64px;}
+#lp-root .lp-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--white);text-decoration:none;
+  font-weight:700;font-size:1.02rem;padding:8px 8px 8px 30px;border-radius:99px;
+  transition:transform .18s,box-shadow .18s,background .18s;
+  box-shadow:0 16px 34px -14px rgba(11,21,36,.55);
+}
+#lp-root .lp-cta__ic{
+  display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:var(--blue);color:#fff;transition:transform .18s;
+}
+#lp-root .lp-cta:hover{transform:translateY(-2px);box-shadow:0 22px 40px -14px rgba(11,21,36,.6);}
+#lp-root .lp-cta:hover .lp-cta__ic{transform:translateY(2px);}
+#lp-root .lp-cta-hint{font-size:.85rem;font-weight:600;color:var(--muted);}
+
+#lp-root .lp-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 30px 60px -34px rgba(11,21,36,.24);text-align:left;
+}
+#lp-root .lp-stat{padding:24px 26px;border-right:1px solid var(--line);}
+#lp-root .lp-stat:last-child{border-right:none;}
+#lp-root .lp-stat__num{font-weight:900;font-size:1.5rem;letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin-bottom:6px;}
+#lp-root .lp-stat__lbl{font-size:.82rem;font-weight:600;color:#33404F;line-height:1.4;}
+#lp-root .lp-stat__lbl span{display:block;font-weight:500;color:var(--muted);margin-top:2px;}
+@media(max-width:860px){
+  #lp-root .lp-stats{grid-template-columns:1fr 1fr;}
+  #lp-root .lp-stat{border-bottom:1px solid var(--line);}
+  #lp-root .lp-stat:nth-child(even){border-right:none;}
+  #lp-root .lp-stat:nth-child(3),#lp-root .lp-stat:nth-child(4){border-bottom:none;}
+}
+
+/* ---------- sections ---------- */
+#lp-root .lp-section{padding:88px 0;}
+#lp-root .lp-section--soft{background:var(--soft);}
+
+#lp-root .lp-manifesto{padding-bottom:96px;}
+#lp-root .lp-lead{
+  font-weight:800;font-size:clamp(1.45rem,3.4vw,2.1rem);line-height:1.28;letter-spacing:-.02em;
+  margin-bottom:10px;
+}
+#lp-root .lp-lead strong{color:var(--blue);font-weight:900;}
+#lp-root .lp-lead-en{
+  font-weight:700;font-size:clamp(1.05rem,2.2vw,1.3rem);line-height:1.35;letter-spacing:-.01em;color:var(--muted);
+  margin-bottom:30px;
+}
+#lp-root .lp-body{font-size:1.08rem;color:#33404F;margin-bottom:18px;max-width:62ch;}
+#lp-root .lp-body.lp-en{font-size:1rem;color:var(--muted);}
+#lp-root .lp-body strong{color:var(--ink);font-weight:700;}
+#lp-root .lp-callout{
+  margin-top:34px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--blue);
+  border-radius:16px;padding:26px 30px;
+}
+#lp-root .lp-callout p{font-size:1.08rem;color:#33404F;}
+#lp-root .lp-callout p.lp-en{font-size:1rem;color:var(--muted);margin-top:8px;}
+#lp-root .lp-callout strong{color:var(--ink);}
+
+/* ---------- role cards ---------- */
+#lp-root .lp-cogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+@media(max-width:900px){#lp-root .lp-cogrid{grid-template-columns:1fr;}}
+#lp-root .lp-co{
+  background:var(--white);border:1px solid var(--line);border-radius:22px;padding:30px 28px;
+  box-shadow:0 22px 48px -34px rgba(11,21,36,.2);
+  transition:transform .25s,box-shadow .25s;
+}
+#lp-root .lp-co:hover{transform:translateY(-3px);box-shadow:0 30px 56px -34px rgba(11,21,36,.28);}
+#lp-root .lp-co__ic{
+  display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;
+  background:var(--blue-soft);color:var(--blue-dark);margin-bottom:18px;
+}
+#lp-root .lp-co h3{font-weight:900;font-size:1.45rem;letter-spacing:-.02em;line-height:1.2;}
+#lp-root .lp-co__tag{
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-deep);
+  margin:6px 0 16px;line-height:1.5;
+}
+#lp-root .lp-co__tag span{display:block;color:var(--muted);font-weight:700;}
+#lp-root .lp-co p{font-size:.97rem;color:#33404F;line-height:1.6;}
+#lp-root .lp-co p.lp-en{font-size:.92rem;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+
+/* ---------- dark band ---------- */
+#lp-root .lp-filter{position:relative;background:var(--navy);color:var(--white);padding:96px 0;overflow:hidden;}
+#lp-root .lp-filter__glow{
+  position:absolute;right:-180px;top:-160px;width:640px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(29,153,255,.28),transparent 70%);
+}
+#lp-root .lp-filter__title{
+  font-weight:1000;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.04;letter-spacing:-.035em;margin-bottom:8px;
+}
+#lp-root .lp-filter__title span{color:var(--blue);}
+#lp-root .lp-filter__title-en{font-weight:800;font-size:clamp(1.15rem,2.6vw,1.6rem);color:#8FCBFF;letter-spacing:-.02em;margin-bottom:24px;}
+#lp-root .lp-filter__lead{font-size:1.1rem;color:#C9D4E2;max-width:62ch;line-height:1.6;margin-bottom:48px;}
+#lp-root .lp-filter__lead span{display:block;color:#8D9DB2;font-size:1rem;margin-top:6px;}
+#lp-root .lp-filter__traits{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(255,255,255,.14);}
+#lp-root .lp-trait{padding:28px 30px 6px 0;border-right:1px solid rgba(255,255,255,.14);}
+#lp-root .lp-trait:nth-child(2){padding-left:30px;}
+#lp-root .lp-trait:last-child{border-right:none;padding-left:30px;}
+#lp-root .lp-trait span{display:block;font-weight:900;font-size:1.15rem;letter-spacing:-.015em;color:#8FCBFF;margin-bottom:8px;}
+#lp-root .lp-trait p{font-size:.95rem;color:#C9D4E2;line-height:1.55;}
+#lp-root .lp-trait p.lp-trait__en{color:#8D9DB2;font-size:.9rem;margin-top:4px;}
+@media(max-width:720px){
+  #lp-root .lp-filter__traits{grid-template-columns:1fr;}
+  #lp-root .lp-trait{border-right:none;border-bottom:1px solid rgba(255,255,255,.14);padding:22px 0 !important;}
+  #lp-root .lp-trait:last-child{border-bottom:none;}
+}
+
+/* ---------- form section ---------- */
+#lp-root .lp-formsec{position:relative;background:var(--navy);padding:96px 0 110px;overflow:hidden;}
+#lp-root .lp-formsec::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(760px 520px at 50% 0%,#000 25%,transparent 76%);
+  mask-image:radial-gradient(760px 520px at 50% 0%,#000 25%,transparent 76%);
+}
+#lp-root .lp-formsec__glow{
+  position:absolute;left:50%;top:-240px;transform:translateX(-50%);
+  width:900px;height:540px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(29,153,255,.3),transparent 70%);
+  filter:blur(8px);
+}
+#lp-root .lp-formhead{text-align:center;margin-bottom:42px;color:var(--white);position:relative;}
+#lp-root .lp-formhead .lp-pill--dark{margin-bottom:22px;}
+#lp-root .lp-formhead h2{
+  font-weight:1000;font-size:clamp(1.8rem,4.6vw,3rem);letter-spacing:-.03em;line-height:1.06;margin-bottom:8px;
+}
+#lp-root .lp-formhead p{color:#A9B7C9;font-size:1.05rem;font-weight:500;}
+#lp-root .lp-formhead p.lp-formhead__en{color:#8FCBFF;font-weight:800;font-size:clamp(1.1rem,2.4vw,1.4rem);margin-bottom:12px;}
+#lp-root .lp-formfoot{
+  text-align:center;margin-top:34px;font-size:.82rem;font-weight:600;color:#A9B7C9;letter-spacing:.02em;position:relative;
+}
+
+/* =====================================================================
+   MULTI-STEP FORM — scoped to #gfm-app (bridges to the native GHL form)
+   ===================================================================== */
+#gfm-app{
+  --gfm-teal:#1D99FF;
+  --gfm-teal-d:#0B84EA;
+  --gfm-text-accent:#0668BD; /* the blue used for TEXT on white: 5.6:1, where #1D99FF is only 3:1 */
+  --gfm-ink:#0B1524;
+  --gfm-muted:#5C6B7E;
+  --gfm-line:#E4EBF3;
+  --gfm-bg:#F6F9FC;
+  --gfm-err:#d64545;
+  box-sizing:border-box;
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  color:var(--gfm-ink);
+  max-width:580px;margin:0 auto;padding:0;position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+#gfm-app *,#gfm-app *::before,#gfm-app *::after{box-sizing:border-box;}
+#gfm-app [hidden]{display:none !important;}
+
+#gfm-app .gfm-card{
+  background:#fff;border-radius:26px;padding:30px 28px 26px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);
+}
+
+/* Progress */
+#gfm-app .gfm-progress{margin-bottom:24px;}
+#gfm-app .gfm-progress__row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;}
+#gfm-app .gfm-progress__label{font-size:13px;font-weight:700;color:var(--gfm-muted);letter-spacing:.2px;}
+#gfm-app .gfm-progress__pct{font-size:13px;font-weight:800;color:var(--gfm-text-accent);}
+#gfm-app .gfm-progress__track{height:8px;background:var(--gfm-bg);border-radius:99px;overflow:hidden;}
+#gfm-app .gfm-progress__bar{height:100%;width:33%;background:linear-gradient(90deg,var(--gfm-teal),#6FBFFF);border-radius:99px;transition:width .35s cubic-bezier(.4,0,.2,1);}
+
+/* Steps */
+#gfm-app .gfm-step{display:none;animation:gfmIn .3s ease;}
+#gfm-app .gfm-step.is-active{display:block;}
+@keyframes gfmIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+#gfm-app .gfm-q{font-size:21px;line-height:1.3;font-weight:800;margin:0 0 10px;letter-spacing:-.3px;}
+#gfm-app .gfm-q__en{display:block;font-size:16px;font-weight:700;color:var(--gfm-muted);letter-spacing:0;margin-top:3px;}
+#gfm-app .gfm-q:focus{outline:none;}
+#gfm-app .gfm-sub{margin:0 0 18px;color:var(--gfm-muted);font-size:14px;line-height:1.5;}
+
+/* Single-choice options (radio group) */
+#gfm-app .gfm-options{display:flex;flex-direction:column;gap:12px;margin-top:18px;}
+#gfm-app .gfm-opt{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  background:#fff;border:2px solid var(--gfm-line);border-radius:16px;
+  padding:17px 18px;font:inherit;font-size:16px;font-weight:600;color:var(--gfm-ink);
+  cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s,transform .05s;
+}
+#gfm-app .gfm-opt:hover{border-color:#A9D6FF;background:#FBFDFF;}
+#gfm-app .gfm-opt:active{transform:scale(.995);}
+#gfm-app .gfm-opt:focus-visible{outline:none;border-color:var(--gfm-teal);box-shadow:0 0 0 4px rgba(29,153,255,.18);}
+#gfm-app .gfm-opt__dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--gfm-line);position:relative;transition:border-color .15s;}
+#gfm-app .gfm-opt__txt{flex:1;}
+#gfm-app .gfm-opt__txt small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--gfm-muted);}
+#gfm-app .gfm-opt.is-selected{border-color:var(--gfm-teal);background:rgba(29,153,255,.09);box-shadow:0 0 0 1px var(--gfm-teal) inset;}
+#gfm-app .gfm-opt.is-selected .gfm-opt__dot{border-color:var(--gfm-teal);}
+#gfm-app .gfm-opt.is-selected .gfm-opt__dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--gfm-teal);}
+
+/* Fields */
+#gfm-app .gfm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+#gfm-app .gfm-field{display:flex;flex-direction:column;}
+#gfm-app .gfm-field--full{margin-top:14px;}
+#gfm-app .gfm-field label{font-size:13.5px;font-weight:700;margin-bottom:7px;color:var(--gfm-ink);}
+#gfm-app .gfm-req{color:var(--gfm-teal);}
+#gfm-app .gfm-field input,
+#gfm-app .gfm-field select{
+  width:100%;border:2px solid var(--gfm-line);border-radius:14px;padding:14px 15px;
+  font:inherit;font-size:16px;color:var(--gfm-ink);background:#fff;transition:border-color .15s,box-shadow .15s;
+}
+#gfm-app .gfm-field select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:42px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%235C6B7E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;
+}
+#gfm-app .gfm-field input::placeholder{color:#A7B6C6;}
+#gfm-app .gfm-hint{margin:6px 2px 0;font-size:12.5px;color:var(--gfm-muted);}
+#gfm-app .gfm-field input:focus,
+#gfm-app .gfm-field select:focus{outline:none;border-color:var(--gfm-teal);box-shadow:0 0 0 4px rgba(29,153,255,.18);}
+#gfm-app .gfm-field input.is-invalid,
+#gfm-app .gfm-field select.is-invalid{border-color:var(--gfm-err);}
+
+/* Phone: country-code picker + number */
+#gfm-app .gfm-phone{display:flex;gap:10px;}
+#gfm-app .gfm-phone select{flex:0 0 auto;width:158px;}
+#gfm-app .gfm-phone input{flex:1;min-width:0;}
+@media (max-width:480px){#gfm-app .gfm-phone select{width:128px;padding-left:12px;}}
+
+/* CV button / dropzone (proxies the native file input) */
+#gfm-app .gfm-drop{
+  position:relative;display:block;width:100%;appearance:none;font:inherit;color:inherit;
+  border:2px dashed #B9DCFF;border-radius:16px;background:#FAFCFF;
+  padding:22px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;overflow:hidden;
+}
+#gfm-app .gfm-drop:hover{border-color:var(--gfm-teal);background:rgba(29,153,255,.06);}
+#gfm-app .gfm-drop:focus-visible{outline:none;border-color:var(--gfm-teal);box-shadow:0 0 0 4px rgba(29,153,255,.18);}
+#gfm-app .gfm-drop.is-dragover{border-style:solid;border-color:var(--gfm-teal);background:rgba(29,153,255,.12);}
+#gfm-app .gfm-drop.is-filled{border-style:solid;border-color:var(--gfm-teal);background:rgba(29,153,255,.08);}
+#gfm-app .gfm-drop.is-invalid{border-color:var(--gfm-err);}
+#gfm-app .gfm-drop[disabled]{cursor:not-allowed;opacity:.7;}
+#gfm-app .gfm-drop__inner{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--gfm-muted);pointer-events:none;}
+#gfm-app .gfm-drop.is-filled .gfm-drop__inner{color:var(--gfm-text-accent);}
+#gfm-app .gfm-drop__title{font-size:15px;font-weight:700;color:var(--gfm-ink);}
+#gfm-app .gfm-drop__hint{font-size:12.5px;}
+
+/* Errors */
+#gfm-app .gfm-err{color:var(--gfm-err);font-size:13px;font-weight:600;margin:8px 2px 0;display:none;}
+#gfm-app .gfm-err.is-show{display:block;}
+#gfm-app .gfm-formerr{color:var(--gfm-err);font-size:14px;font-weight:700;margin:16px 0 0;text-align:center;display:none;}
+#gfm-app .gfm-formerr.is-show{display:block;}
+
+/* Nav + buttons */
+#gfm-app .gfm-nav{display:flex;gap:12px;margin-top:26px;}
+#gfm-app .gfm-btn{
+  flex:1;border:none;border-radius:14px;padding:16px 18px;font:inherit;font-size:16px;font-weight:700;
+  cursor:pointer;transition:background .15s,opacity .15s,transform .05s,box-shadow .15s;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+}
+#gfm-app .gfm-btn:active{transform:scale(.99);}
+#gfm-app .gfm-btn--ghost{background:#fff;color:var(--gfm-muted);border:2px solid var(--gfm-line);flex:0 0 auto;min-width:130px;}
+#gfm-app .gfm-btn--ghost:hover{background:var(--gfm-bg);}
+#gfm-app .gfm-btn--primary{background:var(--gfm-teal);color:#fff;box-shadow:0 14px 28px -10px rgba(29,153,255,.7);}
+#gfm-app .gfm-btn--primary:hover{background:var(--gfm-teal-d);box-shadow:0 18px 32px -10px rgba(29,153,255,.8);}
+#gfm-app .gfm-btn[disabled]{opacity:.6;cursor:not-allowed;}
+#gfm-app .gfm-spinner{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:gfmSpin .7s linear infinite;}
+#gfm-app .gfm-btn.is-loading .gfm-spinner{display:inline-block;}
+#gfm-app .gfm-btn.is-loading .gfm-btn__label{opacity:.85;}
+#gfm-app .gfm-btn.is-loading[disabled]{opacity:1;cursor:progress;}
+@keyframes gfmSpin{to{transform:rotate(360deg);}}
+
+/* Privacy notice + confirmation */
+#gfm-app .gfm-legal{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--gfm-muted);text-align:center;}
+#gfm-app .gfm-legal a{color:var(--gfm-text-accent);font-weight:700;text-decoration:underline;}
+#gfm-app .gfm-done{text-align:center;padding:18px 0 8px;}
+#gfm-app .gfm-done__ic{
+  display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;
+  background:rgba(29,153,255,.12);color:var(--gfm-text-accent);margin-bottom:16px;
+}
+#gfm-app .gfm-done .gfm-sub{margin-bottom:0;font-size:15px;}
+
+@media (max-width:480px){
+  #gfm-app .gfm-card{padding:24px 18px 20px;border-radius:20px;}
+  #gfm-app .gfm-q{font-size:19px;}
+  #gfm-app .gfm-grid{grid-template-columns:1fr;}
+  #gfm-app .gfm-btn--ghost{min-width:0;flex:0 0 38%;}
+}
+</style>
+
+<script>
+/* ---- Scroll reveal (page only — independent from the form) ---- */
+(function(){
+  "use strict";
+  if (window.__lpReveal) return;
+  window.__lpReveal = true;
+  function start(){
+    var els = document.querySelectorAll("#lp-root .rv");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      els.forEach(function(el){ el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    },{ threshold:.15, rootMargin:"0px 0px -6% 0px" });
+    els.forEach(function(el){ io.observe(el); });
+  }
+  if (document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  if (window.__gfmInit) return;       // initialise once, survive re-renders
+  window.__gfmInit = true;
+
+  /* ---- DEBUG: flip to true to log field mapping + submit result in the console ---- */
+  var DEBUG = false;
+  function dbg(){ if (DEBUG && window.console) console.log.apply(console, ["[gfm]"].concat([].slice.call(arguments))); }
+
+  /* ---- Native GHL form targets ----
+     first/last/email/phone/file/submit are identical on every GHL form.
+     The French-level question needs NO id: it is matched by answer text (see
+     findNativeChoice), so any Radio / Dropdown field with those 3 options works
+     (the 3 answers must read exactly like the buttons in step 1).
+     The "Pays de résidence" field is found by its label text. If that ever
+     fails (the console says "country field NOT found"), put the id of the
+     native country input here, e.g. var COUNTRY_ID = "abc123XYZ"; */
+  var COUNTRY_ID = "";
+  var SEL = {
+    form:    "#_builder-form",
+    first:   "#first_name",
+    last:    "#last_name",
+    email:   "#email",
+    phone:   "#phone",
+    file:    "#_builder-form input[type='file']", // GHL regenerates the id; select by type instead
+    submit:  "#_builder-form button[type='submit']"
+  };
+
+  /* ---- State (JS only, no storage) ---- */
+  var state = { step: 1, lang: null, cvSelected: false, submitting: false };
+  var TOTAL = 3;
+  var DROP_DEFAULT = "Click or drop your CV here";
+  var LOADING_MSG = "The form is still loading — please try again in a moment.";
+  var nativeNodes = null;          // resolved asynchronously; UI works without it
+  var clickLockUntil = 0;          // swallows the 2nd click of a double-click right after a step change
+
+  /* ---- Helpers ---- */
+  function $(s, r){ return (r||document).querySelector(s); }
+  function norm(s){ return String(s == null ? "" : s).replace(/\s+/g, " ").trim().toLowerCase(); }
+  function exact(s){ return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+  function getById(id){ return document.getElementById(id); }
+  function wait(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+  function reducedMotion(){ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+
+  // Answer text in comparable form: case, spacing, curly apostrophes and
+  // trailing punctuation don't matter ("don’t" == "don't.")
+  function key(s){ return norm(s).replace(/[‘’ʼ`´]/g, "'").replace(/[\s.!?]+$/, ""); }
+
+  // React/Vue-safe value setter: use the native setter, then fire input + change
+  function setNativeValue(el, value){
+    if (!el) return false;
+    var proto = (el.tagName === "TEXTAREA") ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    var setter = Object.getOwnPropertyDescriptor(proto, "value");
+    if (setter && setter.set) { setter.set.call(el, value); } else { el.value = value; }
+    el.dispatchEvent(new Event("input",  { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }
+
+  // Text shown next to a native radio: its <label>, else its wrapper's text
+  function radioLabel(r, form){
+    var lbl = r.closest("label");
+    if (!lbl && r.id){
+      var id = (window.CSS && CSS.escape) ? CSS.escape(r.id) : r.id;
+      lbl = form.querySelector('label[for="' + id + '"]');
+    }
+    if (lbl) return lbl.textContent;
+    return r.parentElement ? r.parentElement.textContent : "";
+  }
+
+  // Locate the native option matching `value`: a radio anywhere in the GHL
+  // form (by value, then by its visible text), else an <option> of a <select>.
+  function findNativeChoice(form, value){
+    var want = key(value);
+    if (!form || !want) return null;
+    var radios = form.querySelectorAll("input[type='radio']"), i;
+    for (i = 0; i < radios.length; i++){
+      if (key(radios[i].value) === want || key(radioLabel(radios[i], form)) === want) return { radio: radios[i] };
+    }
+    // GHL sometimes leaves stray text after a radio's value ("Les deux\nNon")
+    for (i = 0; i < radios.length; i++){
+      if (key(radios[i].value).indexOf(want) === 0) return { radio: radios[i] };
+    }
+    var selects = form.querySelectorAll("select");
+    for (i = 0; i < selects.length; i++){
+      for (var j = 0; j < selects[i].options.length; j++){
+        var o = selects[i].options[j];
+        if (key(o.value) === want || key(o.textContent) === want) return { select: selects[i], value: o.value };
+      }
+    }
+    return null;
+  }
+
+  // Select that native option and notify Vue
+  function setNativeChoice(form, value){
+    var hit = findNativeChoice(form, value);
+    if (!hit) return false;
+    var el = hit.radio || hit.select;
+    if (hit.radio){
+      el.checked = true;
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    } else {
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, hit.value);
+    }
+    el.dispatchEvent(new Event("input",  { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }
+
+  /* ---- Phone: one free field, the visitor types the country code (+15141231234) ----
+     Returns the number as digits with a leading +; "00…" is read as "+…". */
+  function fullPhone(){
+    var raw = getById("gfm-phone").value.trim(), d = raw.replace(/\D/g, "");
+    if (/^00/.test(d)) d = d.slice(2);
+    return "+" + d;
+  }
+  function phoneHasCode(){
+    var raw = getById("gfm-phone").value.trim();
+    return /^(\+|00)/.test(raw);
+  }
+
+  /* ---- "Pays de résidence": found by its label, whatever it is made of
+     (a plain <select>, a vue-multiselect, or a text input) ---- */
+  function formEl(){ return (nativeNodes && nativeNodes.form) || $(SEL.form); }
+
+  function countryControl(){
+    if (COUNTRY_ID){ var byId = getById(COUNTRY_ID); if (byId) return byId; }
+    var form = formEl();
+    if (!form) return null;
+    var labels = [].slice.call(form.querySelectorAll("label"));
+    var lab = labels.filter(function(l){ return /pays|country/i.test(l.textContent || ""); })[0];
+    if (!lab) return null;
+    var forId = lab.getAttribute("for");
+    if (forId){ var t = getById(forId); if (t) return t; }
+    var node = lab.parentElement;
+    for (var i = 0; node && i < 4; i++, node = node.parentElement){
+      var c = node.querySelector("select, .multiselect, input:not([type='hidden']):not([type='file'])");
+      if (c) return c;
+    }
+    return null;
+  }
+  /* City of residence: native text field whose label contains "Ville" (or "City") */
+  function cityControl(){
+    var form = formEl();
+    if (!form) return null;
+    var lab = [].slice.call(form.querySelectorAll("label")).filter(function(l){ return /ville|city/i.test(l.textContent || ""); })[0];
+    if (!lab) return null;
+    var forId = lab.getAttribute("for");
+    if (forId){ var t = getById(forId); if (t) return t; }
+    var node = lab.parentElement;
+    for (var i = 0; node && i < 4; i++, node = node.parentElement){
+      var c = node.querySelector("input:not([type='hidden']):not([type='file']):not([type='radio']):not([type='checkbox']), textarea");
+      if (c) return c;
+    }
+    return null;
+  }
+  function countryKind(el){
+    if (!el) return null;
+    if (el.tagName === "SELECT") return "select";
+    if (el.closest && el.closest(".multiselect")) return "multi";
+    return "input";
+  }
+  function multiBox(el){ return (el.classList && el.classList.contains("multiselect")) ? el : el.closest(".multiselect"); }
+  function multiInput(el){
+    var box = multiBox(el);
+    return box ? (box.querySelector("input.multiselect__input") || box.querySelector("input")) : null;
+  }
+  function multiCurrent(el){
+    var box = multiBox(el);
+    var s = box && box.querySelector(".multiselect__single");
+    return s ? s.textContent : "";
+  }
+  var EMPTY_RE = /list is empty|no elements found|liste vide|aucun/i;
+  function multiOptionNodes(el){
+    var box = multiBox(el), inp = multiInput(el), scopes = [];
+    if (inp && inp.id){ var lb = getById("listbox-" + inp.id); if (lb) scopes.push(lb); }
+    if (box) scopes.push(box);
+    var out = [];
+    scopes.forEach(function(sc){
+      [].slice.call(sc.querySelectorAll(".multiselect__option")).forEach(function(o){
+        var t = exact(o.textContent);
+        if (t && !EMPTY_RE.test(t) && out.every(function(x){ return x.text !== t; })) out.push({ text: t, node: o });
+      });
+    });
+    return out;
+  }
+  function closeMulti(el){
+    var inp = multiInput(el);
+    if (inp){ inp.blur(); inp.dispatchEvent(new Event("blur")); }
+  }
+
+  /* Put the visitor's country into the native field */
+  async function selectCountry(value){
+    var el = countryControl(), kind = countryKind(el);
+    if (!el){ console.warn("[gfm] country field NOT found in the GHL form (looked for a label with 'Pays'). Set COUNTRY_ID in the script."); return false; }
+
+    if (kind === "select"){
+      var opt = [].slice.call(el.options).filter(function(o){ return key(o.textContent) === key(value); })[0];
+      if (!opt) return false;
+      el.value = opt.value;
+      el.dispatchEvent(new Event("input",  { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return key(el.options[el.selectedIndex].textContent) === key(value);
+    }
+
+    if (kind === "multi"){
+      var inp = multiInput(el);
+      if (!inp) return false;
+      if (key(multiCurrent(el)) === key(value)) return true;   // never click again: a 2nd click would DEselect it
+      // 1) open the dropdown and click the option
+      inp.focus({ preventScroll: true });
+      await wait(120);
+      var hit = multiOptionNodes(el).filter(function(o){ return key(o.text) === key(value); })[0];
+      if (hit){
+        hit.node.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+        await wait(100);
+      }
+      closeMulti(el);
+      await wait(40);
+      if (key(multiCurrent(el)) === key(value)) return true;
+      // 2) keyboard fallback: type the answer in its search box, press Enter
+      inp.focus({ preventScroll: true });
+      await wait(60);
+      setNativeValue(inp, value);
+      await wait(120);
+      inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+      await wait(100);
+      closeMulti(el);
+      await wait(40);
+      return key(multiCurrent(el)) === key(value);
+    }
+
+    setNativeValue(el, value);          // plain text input
+    return true;
+  }
+
+  // The hidden native form is aria-hidden, but its controls would still be Tab
+  // stops; take them out of the Tab order (they keep working programmatically).
+  function untab(form){
+    form.querySelectorAll("a[href], button, input, select, textarea, [tabindex]").forEach(function(el){
+      if (el.getAttribute("tabindex") !== "-1") el.setAttribute("tabindex", "-1");
+    });
+  }
+
+  // Copy the GHL form's Privacy / Terms links under our form — only real ones:
+  // an example.com placeholder is never shown to candidates.
+  function mirrorPolicyLinks(form){
+    var box = getById("gfm-legal-links"), found = 0;
+    if (!box) return;
+    var links = [].slice.call(form.querySelectorAll("a[href]"));
+    [["Privacy", /privacy|confidentialit/i], ["Terms", /terms|conditions/i]].forEach(function(p){
+      var a = links.filter(function(x){ return p[1].test(x.textContent); })[0];
+      if (!a || !/^https?:$/.test(a.protocol) || /(^|\.)example\.(com|org|net)$/i.test(a.hostname)) return;
+      var link = document.createElement("a");
+      link.href = a.href; link.target = "_blank"; link.rel = "noopener"; link.textContent = p[0];
+      box.appendChild(document.createTextNode(found++ ? " · " : " "));
+      box.appendChild(link);
+    });
+  }
+
+  /* ---- Wait for the hydrated native form, then wire up ---- */
+  function waitFor(checkFn, onReady, timeoutMs){
+    var start = Date.now();
+    (function loop(){
+      var res;
+      try { res = checkFn(); } catch(e){ res = null; }
+      if (res){ onReady(res); return; }
+      if (Date.now() - start > timeoutMs){ console.warn("[gfm] Native GHL form not found within timeout."); return; }
+      setTimeout(loop, 150);
+    })();
+  }
+
+  function findNative(){
+    var form = $(SEL.form);
+    if (!form) return null;
+    var nodes = {
+      form:    form,
+      first:   $(SEL.first),
+      last:    $(SEL.last),
+      email:   $(SEL.email),
+      phone:   $(SEL.phone),
+      file:    $(SEL.file),
+      submit:  $(SEL.submit)
+    };
+    // require the essentials before wiring
+    if (nodes.first && nodes.last && nodes.email && nodes.phone && nodes.submit) return nodes;
+    return null;
+  }
+
+  /* ===================== APP ===================== */
+  /* The UI is wired up immediately and does NOT depend on the native GHL form.
+     The native form is resolved separately (attachNative) and only used at submit. */
+  function initUI(){
+    var app = getById("gfm-app");
+    if (!app || app.dataset.ready === "1") return;
+    app.dataset.ready = "1";
+
+    // After a step change, the 2nd click of a double-click / double-tap would hit whatever
+    // the new step put under the pointer (Back, Next, an answer, the CV button). Swallow it.
+    app.addEventListener("click", function(e){
+      if (Date.now() < clickLockUntil){ e.stopPropagation(); e.preventDefault(); }
+    }, true);
+
+    /* Single-choice questions behave as a radio group: click / Enter / Space picks an
+       answer and moves on; arrow keys move the choice without advancing. Only the
+       chosen answer (or the first, before any choice) is a Tab stop. */
+    app.querySelectorAll(".gfm-options").forEach(function(group){
+      var q = group.getAttribute("data-q");
+      var step = parseInt(group.closest(".gfm-step").getAttribute("data-step"), 10);
+      var opts = [].slice.call(group.querySelectorAll(".gfm-opt"));
+      function pick(btn){
+        opts.forEach(function(b){
+          var on = b === btn;
+          b.classList.toggle("is-selected", on);
+          b.setAttribute("aria-checked", on ? "true" : "false");
+          b.tabIndex = on ? 0 : -1;
+        });
+        state[q] = btn.getAttribute("data-value");
+        hideErr(q);
+      }
+      opts.forEach(function(btn, i){
+        btn.tabIndex = i === 0 ? 0 : -1;
+        btn.addEventListener("click", function(){
+          pick(btn);
+          // brief pause so the pick registers visually; skip if the user already moved on
+          setTimeout(function(){ if (state.step === step && !state.submitting) goTo(step + 1); }, 220);
+        });
+      });
+      group.addEventListener("keydown", function(e){
+        var i = opts.indexOf(document.activeElement), d = 0;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") d = 1;
+        else if (e.key === "ArrowUp" || e.key === "ArrowLeft") d = -1;
+        if (!d || i < 0) return;
+        e.preventDefault();
+        var next = opts[(i + d + opts.length) % opts.length];
+        pick(next);
+        next.focus();
+      });
+    });
+
+    /* Navigation */
+    var btnPrev = getById("gfm-prev");
+    var btnNext = getById("gfm-next");
+    var btnSubmit = getById("gfm-submit");
+
+    btnPrev.addEventListener("click", function(){ if (state.step > 1) goTo(state.step - 1); });
+    btnNext.addEventListener("click", function(){ if (validateStep(state.step)) goTo(state.step + 1); });
+    btnSubmit.addEventListener("click", function(){ if (validateStep(TOTAL)) submit(btnSubmit); });
+
+    // clear field errors as the user types
+    ["first","last","email","phone"].forEach(function(k){
+      var el = getById("gfm-" + k);
+      if (el) el.addEventListener("input", function(){ markValid(el, k); });
+    });
+    var countrySel = getById("gfm-country");
+    if (countrySel) countrySel.addEventListener("change", function(){ markValid(countrySel, "country"); });
+
+    /* CV: our button proxies the native GHL file input. We deliberately do NOT
+       move that input out of #_builder-form: GHL is a Vue app and relocating its
+       reactive <input type="file"> breaks its upload binding. We leave it where
+       GHL put it and trigger it (click) or feed it (drag & drop). */
+    var drop = getById("gfm-drop");
+    var dropTitle = getById("gfm-drop-title");
+    drop.addEventListener("click", function(){
+      var input = nativeNodes && currentFileInput();   // re-resolve: Vue may have replaced the node
+      if (input) input.click();                         // allowed: we're inside a user gesture
+      else showErr("cv", LOADING_MSG);
+    });
+    // Reflect the chosen file. Capture-phase, on document, keyed off the live
+    // input — survives the input node being re-created by Vue.
+    document.addEventListener("change", function(e){
+      var t = e.target;
+      if (!t || t.type !== "file" || !isCvInput(t)) return;
+      var has = !!(t.files && t.files.length);
+      // Record selection NOW — GHL reads the file into its own Vue state and
+      // then clears the native input, so input.files is empty by submit time.
+      state.cvSelected = has;
+      drop.classList.toggle("is-filled", has);
+      dropTitle.textContent = has ? t.files[0].name : DROP_DEFAULT;
+      if (has) markValid(drop, "cv");
+    }, true);
+
+    /* Drag & drop a CV onto the button. Every other file drop on the page is cancelled:
+       left alone, the browser opens the file in place of the page and every answer is lost. */
+    function isFileDrag(e){
+      var t = e.dataTransfer && e.dataTransfer.types;
+      return !!t && Array.prototype.indexOf.call(t, "Files") !== -1;
+    }
+    function onDropZone(e){ return !!(e.target && e.target.closest && e.target.closest("#gfm-drop")); }
+    ["dragenter", "dragover"].forEach(function(type){
+      document.addEventListener(type, function(e){
+        if (!isFileDrag(e)) return;
+        e.preventDefault();
+        var over = onDropZone(e) && !state.submitting && state.step === TOTAL;
+        e.dataTransfer.dropEffect = over ? "copy" : "none";
+        drop.classList.toggle("is-dragover", over);
+      });
+    });
+    drop.addEventListener("dragleave", function(){ drop.classList.remove("is-dragover"); });
+    document.addEventListener("drop", function(e){
+      if (!isFileDrag(e)) return;
+      e.preventDefault();
+      drop.classList.remove("is-dragover");
+      if (!onDropZone(e) || state.submitting) return;
+      var file = e.dataTransfer.files && e.dataTransfer.files[0];
+      var input = nativeNodes && currentFileInput();
+      if (!file) return;
+      if (!/\.(pdf|docx?)$/i.test(file.name)){ markInvalid(drop, "cv", "Please upload a PDF, DOC or DOCX file."); return; }
+      if (!input){ showErr("cv", LOADING_MSG); return; }
+      try {
+        var dt = new DataTransfer(); dt.items.add(file);    // one file: the native input isn't `multiple`
+        input.files = dt.files;
+      } catch (err){ showErr("cv", "Please click the box to choose your CV."); return; }
+      input.dispatchEvent(new Event("input",  { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));   // GHL's handler and ours both read this
+    });
+
+    render();
+  }
+
+  /* Resolve + prepare the native GHL form once it has hydrated */
+  function attachNative(native){
+    nativeNodes = native;
+    var ctl = countryControl();
+    dbg("ATTACHED to native form. Nodes found:", {
+      first: !!native.first, last: !!native.last, email: !!native.email,
+      phone: !!native.phone, submit: !!native.submit, file: !!native.file,
+      country: ctl ? countryKind(ctl) : false
+    });
+    if (!ctl) console.warn("[gfm] country field NOT found in the GHL form (looked for a label with 'Pays'). Set COUNTRY_ID in the script.");
+
+    // Every language answer should match an option in the GHL form.
+    var langOpts = getById("gfm-app").querySelectorAll('[data-q="lang"] .gfm-opt'), langHits = 0;
+    langOpts.forEach(function(b){ if (findNativeChoice(native.form, b.getAttribute("data-value"))) langHits++; });
+    if (langHits < langOpts.length){
+      console.warn("[gfm] " + langHits + "/" + langOpts.length + " language answers match an option in the GHL form — check that the 3 answers use the same text.");
+    }
+
+    /* Hide the native form visually (NOT display:none — keeps submit + file input alive) */
+    var f = native.form;
+    f.style.position = "absolute";
+    f.style.width = "1px";
+    f.style.height = "1px";
+    f.style.padding = "0";
+    f.style.margin = "-1px";
+    f.style.overflow = "hidden";
+    f.style.clip = "rect(0 0 0 0)";
+    f.style.clipPath = "inset(50%)";
+    f.style.border = "0";
+    f.style.opacity = "0";
+    f.style.pointerEvents = "none";
+    f.setAttribute("aria-hidden", "true");
+    untab(f);
+    mirrorPolicyLinks(f);
+  }
+
+  // The CV file input lives (hidden) inside the native GHL form. Re-query it
+  // fresh each time; never cache the node — Vue can swap it out on re-render.
+  function currentFileInput(){ return $(SEL.file); }
+  function isCvInput(el){ return !!(el && el.closest && el.closest(SEL.form)); }
+
+  /* ---- Step rendering ---- */
+  function render(){
+    var app = getById("gfm-app");
+    app.querySelectorAll(".gfm-step").forEach(function(s){
+      s.classList.toggle("is-active", parseInt(s.getAttribute("data-step"),10) === state.step);
+    });
+    getById("gfm-step-num").textContent = state.step;
+    getById("gfm-step-total").textContent = TOTAL;
+    var pct = Math.round(state.step / TOTAL * 100);
+    getById("gfm-step-pct").textContent = pct + "%";
+    getById("gfm-bar").style.width = pct + "%";
+
+    getById("gfm-prev").hidden = state.step === 1;     // step 1: no "Back"
+    var isLast = state.step === TOTAL;
+    getById("gfm-next").hidden = isLast;               // last step: no "Next"
+    getById("gfm-submit").hidden = !isLast;            // last step only: "Submit"
+    getById("gfm-legal").hidden = !isLast;             // privacy notice on the CV step
+    if (nativeNodes && nativeNodes.form.isConnected) untab(nativeNodes.form);   // in case Vue re-rendered it
+  }
+
+  function goTo(step){
+    state.step = Math.min(Math.max(step, 1), TOTAL);
+    clickLockUntil = Date.now() + 400;                 // longer than a double-click gap
+    render();
+    focusInCard(document.querySelector("#gfm-app .gfm-step.is-active .gfm-q"));
+  }
+
+  // Move focus to a question (so screen readers read it) and bring the card's
+  // top back into view if the user had scrolled past it.
+  function focusInCard(el){
+    if (el) el.focus({ preventScroll: true });
+    var card = $("#gfm-app .gfm-card");
+    if (card && card.getBoundingClientRect().top < 0){
+      card.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
+    }
+  }
+
+  /* ---- Validation ---- */
+  function showErr(k, msg){
+    var el = document.querySelector('#gfm-app [data-err="' + k + '"]');
+    if (el){ el.textContent = msg; el.classList.add("is-show"); }
+  }
+  function hideErr(k){
+    var el = document.querySelector('#gfm-app [data-err="' + k + '"]');
+    if (el){ el.textContent = ""; el.classList.remove("is-show"); }
+  }
+  function markInvalid(el, k, msg){
+    if (el){ el.classList.add("is-invalid"); el.setAttribute("aria-invalid", "true"); }
+    showErr(k, msg);
+  }
+  function markValid(el, k){
+    if (el){ el.classList.remove("is-invalid"); el.removeAttribute("aria-invalid"); }
+    hideErr(k);
+  }
+  // Returns true when the step is complete; otherwise shows the errors and
+  // focuses the first control that needs fixing.
+  function validateStep(step){
+    // step 1 — French level
+    if (step === 1){
+      if (!state.lang){
+        showErr("lang", "Please choose an answer.");
+        var firstOpt = $('#gfm-app [data-q="lang"] .gfm-opt');
+        if (firstOpt) firstOpt.focus();
+        return false;
+      }
+      hideErr("lang");
+      return true;
+    }
+
+    var firstBad = null;
+    function check(el, k, problem){
+      if (problem){ markInvalid(el, k, problem); if (!firstBad) firstBad = el; }
+      else markValid(el, k);
+    }
+
+    // step 2 — contact details + country of residence
+    if (step === 2){
+      var first = getById("gfm-first"), last = getById("gfm-last"),
+          email = getById("gfm-email"), phone = getById("gfm-phone"),
+          country = getById("gfm-country");
+      var em = email.value.trim(), ph = phone.value.trim();
+
+      check(first, "first", first.value.trim() ? "" : "Please enter your first name.");
+      check(last,  "last",  last.value.trim()  ? "" : "Please enter your last name.");
+      check(email, "email", !em ? "Please enter your email."
+                          : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? "Please enter a valid email address." : "");
+      check(phone, "phone", !ph ? "Please enter your phone number."
+                          : !phoneHasCode() ? "Include the country code, e.g. +15141231234."
+                          : ph.replace(/\D/g, "").length < 8 ? "Please enter a valid phone number." : "");
+      check(country, "country", country.value ? "" : "Please select your country of residence.");
+      var city = getById("gfm-city");
+      check(city, "city", city.value.trim() ? "" : "Please enter your city.");
+
+      if (firstBad){ firstBad.focus(); return false; }
+      return true;
+    }
+
+    // step 3 — CV. Trust the selection flag set when the user picked the file:
+    // GHL may have already consumed/cleared input.files.
+    var live = currentFileInput();
+    var hasCv = state.cvSelected || !!(live && live.files && live.files.length);
+    check(getById("gfm-drop"), "cv", hasCv ? "" : "Please attach your CV.");
+    if (firstBad){ firstBad.focus(); return false; }
+    return true;
+  }
+
+  /* ---- Submit: copy into native form, then click its real submit ---- */
+  async function submit(btn){
+    var formErr = getById("gfm-formerr");
+    formErr.textContent = "";
+    formErr.classList.remove("is-show");
+
+    var native = nativeNodes;
+    if (!native){
+      formErr.textContent = LOADING_MSG;
+      formErr.classList.add("is-show");
+      return;
+    }
+
+    // Freeze the card so nothing can be changed that wouldn't be sent.
+    btn.classList.add("is-loading");
+    setLocked(true);
+
+    try {
+      // language answer → the native Radio/Dropdown option with the same text
+      var langSet = setNativeChoice(native.form, state.lang);
+      if (!langSet) console.warn("[gfm] No GHL option matches the language answer '" + state.lang + "'.");
+
+      setNativeValue(native.first, getById("gfm-first").value.trim());
+      setNativeValue(native.last,  getById("gfm-last").value.trim());
+      setNativeValue(native.email, getById("gfm-email").value.trim());
+      var phoneEl = $(SEL.phone) || native.phone;               // Vue may have re-rendered the node
+      // clear first, then type the full +number: GHL's phone field remembers the
+      // country of the previous visit and must re-detect it from the +code
+      setNativeValue(phoneEl, "");
+      await wait(80);
+      setNativeValue(phoneEl, fullPhone());
+      phoneEl.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true }));
+      phoneEl.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
+      phoneEl.dispatchEvent(new Event("blur"));
+      await wait(200);
+
+      var countryValue = getById("gfm-country").value;
+      var countryOk = await selectCountry(countryValue);
+      if (!countryOk) console.warn("[gfm] Could not confirm 'Pays de résidence' = " + countryValue + " — submitting anyway.");
+      var cityEl = cityControl();
+      if (cityEl) setNativeValue(cityEl, getById("gfm-city").value.trim());
+      else console.warn("[gfm] city field NOT found in the GHL form (looked for a label with 'Ville').");
+
+      dbg("SUBMIT: native values now:", {
+        lang:    langSet ? state.lang : "(no matching field)",
+        first:   native.first && native.first.value,
+        last:    native.last  && native.last.value,
+        email:   native.email && native.email.value,
+        phone:   phoneEl && phoneEl.value
+      });
+    } catch (err){
+      console.warn("[gfm] error while filling the form", err);
+      btn.classList.remove("is-loading");
+      setLocked(false);
+      formErr.textContent = "Something went wrong. Please reload the page and try again.";
+      formErr.classList.add("is-show");
+      return;
+    }
+
+    // CV is already on the native input (user picked or dropped it) — nothing to copy.
+
+    // let Vue flush the dispatched events, then submit natively
+    setTimeout(function(){
+      var section = getById("form-builder") || native.form.parentElement;
+      var baseline = section ? (section.textContent || "") : "";   // text already there BEFORE the click
+      var nativeBtn = $(SEL.submit) || native.submit;                // Vue may have re-rendered the node
+      dbg("SUBMIT: clicking native submit now…");
+      nativeBtn.click();
+      watchForResult(native, section, baseline, btn, formErr);
+    }, 120);
+  }
+
+  // Lock / unlock every control in the card while a submit is in flight
+  function setLocked(on){
+    var app = getById("gfm-app");
+    state.submitting = on;
+    app.classList.toggle("is-submitting", on);
+    app.setAttribute("aria-busy", on ? "true" : "false");
+    app.querySelectorAll("button, input, textarea, select").forEach(function(el){ el.disabled = on; });
+  }
+
+  /* After submitting, decide whether GHL ACCEPTED the form (success),
+     REJECTED it (real error), or nothing visible happened (timeout). */
+  function watchForResult(native, section, baseline, btn, formErr){
+    var form = native.form;                                   // the #_builder-form node
+    var done = false;
+    var SUCCESS_RE = /thank\s*you|success|submitted|received|merci/i;
+    // words already on screen before the click (labels, file names…) can't signal success
+    var textUsable = !!section && !SUCCESS_RE.test(baseline);
+
+    function finish(kind, detail){
+      if (done) return; done = true;
+      dbg("RESULT:", kind, detail || "");
+      obs.disconnect();
+      clearInterval(poll);
+      clearTimeout(timer);
+      btn.classList.remove("is-loading");
+      setLocked(false);
+      if (kind === "success"){ onSuccess(); return; }
+      if (kind === "error"){
+        formErr.textContent = detail
+          ? "We couldn't send your application: " + detail
+          : "Something went wrong. Please check your details and try again.";
+        formErr.classList.add("is-show");
+      }
+      if (kind === "timeout"){
+        formErr.textContent = "We couldn't confirm it was sent. Check your phone number (with country code, e.g. +15141231234) and try again.";
+        formErr.classList.add("is-show");
+      }
+    }
+
+    function looksSuccessful(){
+      if (!form.isConnected) return true;                                  // GHL swapped the whole form out
+      if (!$(SEL.form + " #first_name") && !$(SEL.submit)) return true;    // fields + button replaced in place
+      return textUsable && SUCCESS_RE.test(section.textContent || "");     // thank-you text appeared after the click
+    }
+    // GHL's visible validation / server error inside the native form, if any
+    function failureText(){
+      if (!form.isConnected) return "";
+      var list = form.querySelectorAll(".hl-error, .error-message, .form-error, [class*='error'], [class*='invalid']");
+      for (var i = 0; i < list.length; i++){
+        var t = String(list[i].textContent).replace(/\s+/g, " ").trim();
+        if (t && t.length < 160 && list[i].offsetParent !== null) return t;
+      }
+      return "";
+    }
+    function check(){
+      if (looksSuccessful()) return finish("success");
+      var err = failureText();
+      if (err) finish("error", err);
+    }
+
+    var obs = new MutationObserver(check);
+    try { obs.observe(section || document.body, { childList: true, subtree: true, characterData: true, attributes: true }); } catch(e){}
+    var poll = setInterval(check, 300);                       // node detachment doesn't fire on the observed root
+    var timer = setTimeout(function(){ finish("timeout"); }, 12000);
+  }
+
+  // Confirm in place. GHL's own thank-you renders wherever its form element sits
+  // (often off-screen, or inside the hidden form), so the card itself says it worked.
+  function onSuccess(){
+    var app = getById("gfm-app");
+    if (!app) return;
+    app.querySelectorAll(".gfm-progress, .gfm-step, .gfm-nav, .gfm-legal").forEach(function(el){ el.hidden = true; });
+    document.querySelectorAll("#lp-root .lp-formhead h2, #lp-root .lp-formhead p").forEach(function(el){ el.style.display = "none"; });
+    getById("gfm-done").hidden = false;
+    focusInCard(getById("gfm-done-q"));
+  }
+
+  /* ---- Boot ---- */
+  function boot(){
+    initUI();                                   // UI works immediately, regardless of native form
+    waitFor(findNative, attachNative, 15000);   // hook up the native GHL form when it hydrates
+  }
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
