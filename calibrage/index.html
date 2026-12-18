@@ -64,6 +64,7 @@
       <h1 id="candidat"></h1>
       <div class="note"><span class="badge" id="noteClaude"></span><span class="reco" id="reco"></span></div>
       <p class="petit" id="langues"></p>
+      <p id="enBref" style="font-weight:600"></p>
       <p id="resume"></p>
       <h2>Forces</h2><ul class="liste" id="forces"></ul>
       <h2>Signaux d'alarme</h2><ul class="liste" id="alarmes"></ul>
@@ -142,6 +143,7 @@
       $("reco").textContent = RECOS[v.recommandation] || v.recommandation;
       $("reco").className = "reco " + v.recommandation;
       $("langues").textContent = "Vendre en français : " + v.francais_vente + " · Vendre en anglais : " + v.anglais_vente;
+      $("enBref").textContent = det.en_bref ? "En bref : " + det.en_bref : "";
       $("resume").textContent = det.resume || "";
       const li = (x) => "<li>" + esc(x.point) + (x.citation ? ' <span class="cit">« ' + esc(x.citation) + " »</span>" : "") + "</li>";
       $("forces").innerHTML = (det.forces || []).map(li).join("") || "<li>(aucune)</li>";
