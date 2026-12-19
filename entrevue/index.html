@@ -18,6 +18,10 @@
   .etape { flex:1; min-width:110px; text-align:center; font-size:.8rem; font-weight:600; padding:8px 6px; border-radius:999px; background:var(--fond); color:var(--gris); border:1px solid var(--ligne); }
   .etape.active { background:var(--bleu); color:#fff; border-color:var(--bleu); }
   .etape.fait { background:#e7f6ec; color:var(--vert); border-color:#c9ebd4; }
+  .progres { margin:-10px 0 22px; }
+  .progres .rail { height:8px; border-radius:999px; background:var(--ligne); overflow:hidden; }
+  .progres .rempli { height:100%; width:0; background:var(--bleu); border-radius:999px; }
+  .progres .texte { display:flex; justify-content:space-between; font-size:.8rem; color:var(--gris); margin-top:6px; }
   h1 { font-size:1.45rem; margin:0 0 10px; }
   h2.sous-titre { font-size:1.02rem; margin:22px 0 8px; }
   p { line-height:1.6; margin:0 0 14px; }
@@ -57,6 +61,11 @@
 <main>
   <div class="carte">
     <div class="etapes" id="etapes"></div>
+    <!-- Barre de progression (modèle pour toutes nos entrevues, JP 19 déc. 2026) -->
+    <div class="progres cache" id="progres">
+      <div class="rail"><div class="rempli" id="rempli"></div></div>
+      <div class="texte"><span id="progresEtape"></span><span id="progresPct"></span></div>
+    </div>
 
     <section id="chargement"><p class="petit">Chargement…</p></section>
 
@@ -131,7 +140,7 @@
   const lien = {};
   for (const k of ["i", "c", "p"]) if (q.get(k)) lien[k] = q.get(k);
 
-  let fiche = null, nb = 0, partie = 1, session = null, finie = false, limite = null, flux = null, minuterie = null;
+  let fiche = null, nb = 0, partie = 1, session = null, finie = false, limite = null, flux = null, minuterie = null, connecteLe = null;
   const ECRANS = ["chargement", "accueil", "transition", "fin", "erreurLien"];
   const ecran = (id) => {
     ECRANS.forEach(e => $(e).classList.toggle("cache", e !== id));
@@ -176,6 +185,12 @@
     });
     const f = document.createElement("div");
     f.className = "etape" + (courante > nb ? " active" : ""); f.textContent = "Terminé"; box.appendChild(f);
+    // Barre : parties terminées sur le total
+    const faites = Math.min(courante - 1, nb), pct = Math.round(100 * faites / nb);
+    $("progres").classList.remove("cache");
+    $("rempli").style.width = pct + "%";
+    $("progresEtape").textContent = courante > nb ? "Entrevue terminée" : `Partie ${courante} sur ${nb}`;
+    $("progresPct").textContent = `${pct} %`;
   }
 
   function montreAccueil(prenom) {
@@ -220,9 +235,21 @@
     } catch (e) { ecran("erreurLien"); }
   }
 
+  // Une coupure avant la connexion ou dans les premières secondes n'est pas une partie terminée :
+  // le candidat reste sur la même partie et la reprend (bogue du test de Soumaya, 18 déc. 2026).
+  const MIN_PARTIE_S = 30;
   function finPartie() {
     if (finie) return; finie = true; session = null; clearInterval(minuterie);
     $("direct").classList.remove("on");
+    const duree = connecteLe ? (Date.now() - connecteLe) / 1000 : 0;
+    connecteLe = null;
+    if (duree < MIN_PARTIE_S) {
+      if (partie === 1) ecran("accueil"); else montreTransition(partie);
+      if (partie > 1) $("transTitre").textContent = `Partie ${partie} sur ${nb}`;
+      $("goAccueil").disabled = !flux; $("goTransition").disabled = !flux;
+      $("err").textContent = `La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie}.`;
+      return;
+    }
     if (partie < nb) { partie += 1; montreTransition(partie); } else montreFin();
   }
 
@@ -238,7 +265,7 @@
       ecran(null); $("direct").classList.add("on"); $("sous").textContent = ""; $("statut").textContent = "Connexion…";
       session = await Conversation.startSession({
         conversationToken: d.token,
-        onConnect: () => { $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000); },
+        onConnect: () => { connecteLe = Date.now(); $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000); },
         onDisconnect: () => finPartie(),
         onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") finPartie(); },
         onMessage: (m) => { if ((m?.source || m?.role) !== "user") $("sous").textContent = m?.message ?? ""; },
