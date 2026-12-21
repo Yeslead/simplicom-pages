@@ -38,7 +38,6 @@
   .onde span { width:5px; border-radius:3px; background:var(--bleu); animation:o 1s ease-in-out infinite; }
   .onde span:nth-child(2){animation-delay:.1s}.onde span:nth-child(3){animation-delay:.2s}.onde span:nth-child(4){animation-delay:.3s}.onde span:nth-child(5){animation-delay:.4s}
   @keyframes o { 0%,100%{height:8px} 50%{height:34px} }
-  #sous { text-align:center; font-weight:500; min-height:1.4em; line-height:1.5; }
   #statut { text-align:center; color:var(--gris); font-size:.9rem; margin-top:8px; }
   .erreur { color:var(--rouge); font-weight:500; margin-top:12px; }
   .cache { display:none; }
@@ -121,10 +120,9 @@
       <button class="sec" id="camBtn">Activer ma caméra</button>
     </div>
 
-    <!-- Pendant l'entrevue : aucun bouton (standard JP, 17 déc. 2026) -->
+    <!-- Pendant l'entrevue : aucun bouton (standard JP, 17 déc. 2026) ; audio seulement, sans sous-titres (JP, 21 déc. 2026) -->
     <div class="direct" id="direct">
       <div class="onde"><span></span><span></span><span></span><span></span><span></span></div>
-      <div id="sous"></div>
       <div id="statut"></div>
     </div>
     <div class="erreur" id="err"></div>
@@ -262,13 +260,12 @@
       const d = await r.json();
       if (!r.ok || !d.token) throw new Error(d.erreur || "serveur");
       if (d.limite) limite = d.limite;
-      ecran(null); $("direct").classList.add("on"); $("sous").textContent = ""; $("statut").textContent = "Connexion…";
+      ecran(null); $("direct").classList.add("on"); $("statut").textContent = "Connexion…";
       session = await Conversation.startSession({
         conversationToken: d.token,
         onConnect: () => { connecteLe = Date.now(); $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000); },
         onDisconnect: () => finPartie(),
         onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") finPartie(); },
-        onMessage: (m) => { if ((m?.source || m?.role) !== "user") $("sous").textContent = m?.message ?? ""; },
         onError: (e) => { $("err").textContent = "Un problème technique est survenu. Rechargez la page pour reprendre."; console.error(e); },
       });
     } catch (e) {
