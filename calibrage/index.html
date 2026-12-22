@@ -62,14 +62,7 @@
     <div class="carte">
       <p class="petit">Calibrage de la note Claude · <span id="poste"></span></p>
       <h1 id="candidat"></h1>
-      <div class="note"><span class="badge" id="noteClaude"></span><span class="reco" id="reco"></span></div>
-      <p class="petit" id="langues"></p>
-      <p id="enBref" style="font-weight:600"></p>
-      <p id="resume"></p>
-      <h2>Forces</h2><ul class="liste" id="forces"></ul>
-      <h2>Signaux d'alarme</h2><ul class="liste" id="alarmes"></ul>
-      <h2>Pourquoi cette note</h2><p id="justif"></p>
-      <p class="petit" id="deja"></p>
+      <p class="petit" style="margin:8px 0 0"><strong>Étape 1 :</strong> écoutez l'entrevue et donnez votre propre jugement. <strong>Étape 2 :</strong> vous verrez ensuite la note de Claude et direz si elle est juste. On ne montre pas la note de Claude avant, pour qu'elle n'influence pas la vôtre.</p>
     </div>
 
     <div class="carte">
@@ -79,13 +72,15 @@
     </div>
 
     <form id="form" class="carte">
-      <h2>Votre évaluation</h2>
+      <div id="etape1">
+      <h2>Étape 1 · Votre évaluation</h2>
       <p class="petit">Répondez après avoir écouté (au moins en partie) l'enregistrement. Pour les réponses libres, cliquez sur 🎤 et parlez : le texte s'écrit tout seul (Chrome).</p>
 
       <div class="q"><label class="titre">Qui évalue ?</label>
         <div class="choix" data-nom="evaluateur"><label><input type="radio" name="evaluateur" value="Maryam"><span>Maryam</span></label><label><input type="radio" name="evaluateur" value="Jean-Paul"><span>Jean-Paul</span></label><label><input type="radio" name="evaluateur" value="Lynda"><span>Lynda</span></label><label><input type="radio" name="evaluateur" value="Amine"><span>Amine</span></label><label><input type="radio" name="evaluateur" value="Soumaya"><span>Soumaya</span></label><label><input type="radio" name="evaluateur" value="Younes"><span>Younes</span></label></div></div>
 
       <div class="q"><label class="titre">1. Votre décision : entrevue finale ?</label>
+        <p class="petit" style="margin:-4px 0 8px">Oui = dans l'ensemble, on penche vers « cette personne peut vendre », même avec un doute : langue suffisante pour vendre dans la langue du poste, bonne présentation, aucun gros signal d'alarme. On juge le potentiel, pas un appel parfait. Peut-être = vrai 50/50.</p>
         <div class="choix"><label><input type="radio" name="decision" value="oui"><span>Oui</span></label><label><input type="radio" name="decision" value="peut-etre"><span>Peut-être</span></label><label><input type="radio" name="decision" value="non"><span>Non</span></label></div></div>
 
       <div class="q"><label class="titre" for="note">2. Votre note sur 10</label>
@@ -100,12 +95,29 @@
       <div class="q"><label class="titre">5. Les exemples étaient-ils crédibles et vécus ?</label>
         <div class="choix"><label><input type="radio" name="credibilite" value="oui"><span>Oui</span></label><label><input type="radio" name="credibilite" value="en partie"><span>En partie</span></label><label><input type="radio" name="credibilite" value="non"><span>Non (inventé ou vague)</span></label></div></div>
 
-      <div class="q"><label class="titre">6. La simulation de vente</label>
+      <div class="q"><label class="titre">6. Capacité à vendre (simulation)</label>
+        <p class="petit" style="margin:-4px 0 8px">Énergie et vivacité ; rebondit sur les objections (sans abandonner ni devenir agressif) ; pose des questions sur le besoin ; cherche à faire avancer la vente (prise de besoin tout de suite, soumission, rendez-vous… le type d'engagement ne compte pas). Une simulation mal conclue peut quand même montrer une bonne capacité.</p>
         <div class="choix"><label><input type="radio" name="simulation" value="faible"><span>Faible</span></label><label><input type="radio" name="simulation" value="moyenne"><span>Moyenne</span></label><label><input type="radio" name="simulation" value="bonne"><span>Bonne</span></label><label><input type="radio" name="simulation" value="excellente"><span>Excellente</span></label></div></div>
 
       <div class="q"><label class="titre" for="convainc_inquiete">7. Ce qui vous a le plus convaincu ou inquiété</label>
         <textarea id="convainc_inquiete" name="convainc_inquiete"></textarea>
         <div class="dictee"><button type="button" class="sec micro" data-cible="convainc_inquiete">🎤 Dicter</button></div></div>
+
+      <button type="button" class="envoyer" id="suivant">Étape suivante : voir la note de Claude</button>
+      <p class="erreur" id="err1"></p>
+      </div>
+
+      <div id="etape2" class="cache">
+      <h2>Étape 2 · La note de Claude</h2>
+      <p class="petit">Vos réponses de l'étape 1 sont verrouillées. Comparez maintenant avec Claude.</p>
+      <div class="note"><span class="badge" id="noteClaude"></span><span class="reco" id="reco"></span></div>
+      <p class="petit" id="langues"></p>
+      <p id="enBref" style="font-weight:600"></p>
+      <p id="resume"></p>
+      <h2>Forces</h2><ul class="liste" id="forces"></ul>
+      <h2>Signaux d'alarme</h2><ul class="liste" id="alarmes"></ul>
+      <h2>Pourquoi cette note</h2><p id="justif"></p>
+      <p class="petit" id="deja"></p>
 
       <div class="q"><label class="titre">8. La note de Claude est…</label>
         <div class="choix"><label><input type="radio" name="avis_note_claude" value="trop haute"><span>Trop haute</span></label><label><input type="radio" name="avis_note_claude" value="juste"><span>Juste</span></label><label><input type="radio" name="avis_note_claude" value="trop basse"><span>Trop basse</span></label></div>
@@ -115,6 +127,7 @@
 
       <button type="submit" class="envoyer" id="envoyer">Envoyer mon évaluation</button>
       <p class="erreur" id="err"></p>
+      </div>
     </form>
 
     <div id="merci" class="carte cache"><h2 class="ok">Merci, c'est enregistré.</h2><p>Votre évaluation est ajoutée à la fiche du candidat dans GoHighLevel et servira à calibrer les prochaines notes de Claude.</p></div>
@@ -149,7 +162,7 @@
       $("forces").innerHTML = (det.forces || []).map(li).join("") || "<li>(aucune)</li>";
       $("alarmes").innerHTML = (det.signaux_alarme || []).map(li).join("") || "<li>(aucun)</li>";
       $("justif").textContent = det.justification || "";
-      if (d.calibrations.length) $("deja").textContent = "Déjà évalué par : " + d.calibrations.map((c) => c.evaluateur + " (" + (c.note ?? "—") + "/10)").join(", ");
+      if (d.calibrations.length) $("deja").textContent = "Déjà évalué par : " + d.calibrations.map((c) => c.evaluateur).join(", ");
       $("ecoute").innerHTML = d.ecoute.length ? d.ecoute.map((a) => "<p class=\"petit\">" + esc(a.nom.replace(/^pre-entrevue-/, "").replace(/\.\w+$/, "")) + "</p><audio controls preload=\"none\" src=\"" + esc(a.url) + "\"></audio>").join("") : '<p class="petit">Enregistrement non disponible.</p>';
       $("transcriptions").innerHTML = d.transcriptions.map((t) => "<details><summary>Transcription — partie " + t.partie + " (" + esc(t.label) + ")" + (t.niveau ? " · niveau Talkpush " + esc(t.niveau) : "") + "</summary><div class=\"tr\">" + t.lignes.map((l) => "<p><b>" + l.qui + " :</b> " + esc(l.texte) + "</p>").join("") + "</div></details>").join("");
       $("chargement").classList.add("cache"); $("contenu").classList.remove("cache");
@@ -179,6 +192,19 @@
       r.start(); actif = r; b.classList.add("ecoute"); b.textContent = "⏹ Arrêter la dictée";
     };
   });
+
+  // Étape 1 -> 2 : la note de Claude n'apparaît qu'après le jugement de l'évaluateur, qui est alors verrouillé
+  $("suivant").onclick = () => {
+    const f = new FormData($("form"));
+    const manque = [["evaluateur", "qui évalue"], ["decision", "votre décision"], ["note", "votre note sur 10"]].filter(([k]) => !f.get(k)).map(([, t]) => t);
+    if (manque.length) { $("err1").textContent = "Indiquez d'abord : " + manque.join(", ") + "."; return; }
+    $("err1").textContent = "";
+    $("etape1").querySelectorAll("input, select, textarea, button").forEach((x) => { if (x.tagName === "INPUT" || x.tagName === "SELECT") x.addEventListener("mousedown", (z) => z.preventDefault()); if (x.tagName === "TEXTAREA") x.readOnly = true; if (x.tagName === "BUTTON") x.disabled = true; });
+    $("etape1").querySelectorAll("input").forEach((x) => { if (!x.checked) x.disabled = true; });
+    $("note").querySelectorAll("option").forEach((o) => { if (!o.selected) o.disabled = true; });
+    $("etape2").classList.remove("cache");
+    $("etape2").scrollIntoView({ behavior: "smooth" });
+  };
 
   $("form").onsubmit = async (ev) => {
     ev.preventDefault();
