@@ -79,29 +79,29 @@
       <div class="q"><label class="titre">Qui évalue ?</label>
         <div class="choix" data-nom="evaluateur"><label><input type="radio" name="evaluateur" value="Maryam"><span>Maryam</span></label><label><input type="radio" name="evaluateur" value="Jean-Paul"><span>Jean-Paul</span></label><label><input type="radio" name="evaluateur" value="Lynda"><span>Lynda</span></label><label><input type="radio" name="evaluateur" value="Amine"><span>Amine</span></label><label><input type="radio" name="evaluateur" value="Soumaya"><span>Soumaya</span></label><label><input type="radio" name="evaluateur" value="Younes"><span>Younes</span></label></div></div>
 
-      <div class="q"><label class="titre">1. Votre décision : entrevue finale ?</label>
-        <p class="petit" style="margin:-4px 0 8px">Oui = dans l'ensemble, on penche vers « cette personne peut vendre », même avec un doute : langue suffisante pour vendre dans la langue du poste, bonne présentation, aucun gros signal d'alarme. On juge le potentiel, pas un appel parfait. Peut-être = vrai 50/50.</p>
-        <div class="choix"><label><input type="radio" name="decision" value="oui"><span>Oui</span></label><label><input type="radio" name="decision" value="peut-etre"><span>Peut-être</span></label><label><input type="radio" name="decision" value="non"><span>Non</span></label></div></div>
-
-      <div class="q"><label class="titre" for="note">2. Votre note sur 10</label>
-        <select id="note" name="note"><option value="">Choisir…</option></select></div>
-
-      <div class="q"><label class="titre">3. Capacité à vendre en français</label>
+      <div class="q"><label class="titre">1. Capacité à vendre en français</label>
         <div class="choix"><label><input type="radio" name="francais_vente" value="insuffisant"><span>Insuffisant</span></label><label><input type="radio" name="francais_vente" value="correct"><span>Correct</span></label><label><input type="radio" name="francais_vente" value="bon"><span>Bon</span></label><label><input type="radio" name="francais_vente" value="excellent"><span>Excellent</span></label></div></div>
 
-      <div class="q"><label class="titre">4. Capacité à vendre en anglais</label>
+      <div class="q"><label class="titre">2. Capacité à vendre en anglais</label>
         <div class="choix"><label><input type="radio" name="anglais_vente" value="insuffisant"><span>Insuffisant</span></label><label><input type="radio" name="anglais_vente" value="correct"><span>Correct</span></label><label><input type="radio" name="anglais_vente" value="bon"><span>Bon</span></label><label><input type="radio" name="anglais_vente" value="excellent"><span>Excellent</span></label></div></div>
 
-      <div class="q"><label class="titre">5. Les exemples étaient-ils crédibles et vécus ?</label>
+      <div class="q"><label class="titre">3. Les exemples étaient-ils crédibles et vécus ?</label>
         <div class="choix"><label><input type="radio" name="credibilite" value="oui"><span>Oui</span></label><label><input type="radio" name="credibilite" value="en partie"><span>En partie</span></label><label><input type="radio" name="credibilite" value="non"><span>Non (inventé ou vague)</span></label></div></div>
 
-      <div class="q"><label class="titre">6. Capacité à vendre (simulation)</label>
+      <div class="q"><label class="titre">4. Capacité à vendre (simulation)</label>
         <p class="petit" style="margin:-4px 0 8px">Énergie et vivacité ; rebondit sur les objections (sans abandonner ni devenir agressif) ; pose des questions sur le besoin ; cherche à faire avancer la vente (prise de besoin tout de suite, soumission, rendez-vous… le type d'engagement ne compte pas). Une simulation mal conclue peut quand même montrer une bonne capacité.</p>
         <div class="choix"><label><input type="radio" name="simulation" value="faible"><span>Faible</span></label><label><input type="radio" name="simulation" value="moyenne"><span>Moyenne</span></label><label><input type="radio" name="simulation" value="bonne"><span>Bonne</span></label><label><input type="radio" name="simulation" value="excellente"><span>Excellente</span></label></div></div>
 
-      <div class="q"><label class="titre" for="convainc_inquiete">7. Ce qui vous a le plus convaincu ou inquiété</label>
+      <div class="q"><label class="titre" for="convainc_inquiete">5. Ce qui vous a le plus convaincu ou inquiété</label>
         <textarea id="convainc_inquiete" name="convainc_inquiete"></textarea>
         <div class="dictee"><button type="button" class="sec micro" data-cible="convainc_inquiete">🎤 Dicter</button></div></div>
+
+      <div class="q"><label class="titre">6. Votre décision : entrevue finale ?</label>
+        <p class="petit" style="margin:-4px 0 8px">Oui = dans l'ensemble, on penche vers « cette personne peut vendre », même avec un doute : langue suffisante pour vendre dans la langue du poste, bonne présentation, aucun gros signal d'alarme. On juge le potentiel, pas un appel parfait. Peut-être = vrai 50/50.</p>
+        <div class="choix"><label><input type="radio" name="decision" value="oui"><span>Oui</span></label><label><input type="radio" name="decision" value="peut-etre"><span>Peut-être</span></label><label><input type="radio" name="decision" value="non"><span>Non</span></label></div></div>
+
+      <div class="q"><label class="titre" for="note">7. Votre note sur 10</label>
+        <select id="note" name="note"><option value="">Choisir…</option></select></div>
 
       <button type="button" class="envoyer" id="suivant">Étape suivante : voir la note de Claude</button>
       <p class="erreur" id="err1"></p>
