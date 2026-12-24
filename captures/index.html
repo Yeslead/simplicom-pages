@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Captures · Simplicom Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bleu:#1D99FF; --bleu2:#188bf6; --encre:#33404F; --fond:#F6F9FC; --ligne:#E4EBF3; --gris:#8D9DB2; --vert:#15803d; --rouge:#b91c1c; --orange:#8a5300; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter', system-ui, sans-serif; background:var(--fond); color:var(--encre); }
+  header { background:#fff; border-bottom:1px solid var(--ligne); padding:14px 16px; text-align:center; font-weight:600; }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px 40px; }
+  .carte { background:#fff; border:1px solid var(--ligne); border-radius:16px; padding:20px; box-shadow:0 4px 18px rgba(51,64,79,.06); margin-bottom:18px; }
+  h1 { font-size:1.3rem; margin:0 0 4px; } h2 { font-size:1.05rem; margin:0 0 12px; }
+  .petit { color:var(--gris); font-size:.9rem; }
+  .alerte { background:#fdecec; color:var(--rouge); border:1px solid #f5c2c2; border-radius:10px; padding:10px 14px; margin-top:10px; font-weight:500; }
+  .info { background:#fff7e6; color:var(--orange); border:1px solid #f3dcae; border-radius:10px; padding:10px 14px; margin-top:10px; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px; }
+  figure { margin:0; } figure img { width:100%; border-radius:10px; border:1px solid var(--ligne); display:block; cursor:zoom-in; }
+  figcaption { font-size:.85rem; color:var(--gris); margin-top:4px; }
+  #grand { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; padding:16px; cursor:zoom-out; }
+  #grand img { max-width:100%; max-height:100%; border-radius:8px; }
+  .erreur { color:var(--rouge); font-weight:500; }
+</style>
+</head>
+<body>
+<header>Captures de la caméra · pré-entrevue IA</header>
+<main id="page"><p class="petit">Chargement…</p></main>
+<div id="grand"><img alt=""></div>
+<script>
+  // Page interne (lien dans la note GHL du candidat) : captures prises au début de chaque partie puis aux 2 minutes.
+  const API = "https://pmsxbccbtipwjvblclth.supabase.co/functions/v1/calibrage";
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  (async () => {
+    const page = document.getElementById("page");
+    const e = new URLSearchParams(location.search).get("e") || "";
+    try {
+      const r = await fetch(`${API}?e=${encodeURIComponent(e)}`);
+      const d = await r.json();
+      if (!r.ok) throw new Error();
+      const det = d.evaluation?.detail || {};
+      const labels = Object.fromEntries((d.transcriptions || []).map((t) => [t.partie, t.label]));
+      let html = `<div class="carte"><h1>${esc(d.candidat)}</h1><div class="petit">${esc(d.poste)} · ${(d.captures || []).length} capture(s) · liens valables 24 h (rouvrir la page pour les renouveler)</div>`;
+      if (det.alerte) html += `<div class="alerte">${esc(det.alerte)}</div>`;
+      if (det.photos_statut) html += `<div class="${det.photos_statut === "rien de suspect" ? "petit" : "info"}" style="margin-top:10px">Analyse Claude des captures : <b>${esc(det.photos_statut)}</b>${det.photos_observations ? " — " + esc(det.photos_observations) : ""}</div>`;
+      html += `</div>`;
+      const parties = [...new Set((d.captures || []).map((c) => c.partie))];
+      if (!parties.length) html += `<div class="carte petit">Aucune capture pour cette entrevue.</div>`;
+      for (const p of parties) {
+        html += `<div class="carte"><h2>Partie ${p}${labels[p] ? " · " + esc(labels[p]) : ""}</h2><div class="grille">`;
+        for (const c of d.captures.filter((x) => x.partie === p)) html += `<figure><img src="${esc(c.url)}" alt="Capture partie ${p} à ${mmss(c.secondes)}" loading="lazy"><figcaption>≈ ${mmss(c.secondes)} après le début de la partie</figcaption></figure>`;
+        html += `</div></div>`;
+      }
+      page.innerHTML = html;
+      const grand = document.getElementById("grand");
+      page.querySelectorAll("figure img").forEach((i) => i.onclick = () => { grand.querySelector("img").src = i.src; grand.style.display = "flex"; });
+      grand.onclick = () => grand.style.display = "none";
+    } catch (x) {
+      page.innerHTML = `<div class="carte erreur">Lien invalide ou expiré.</div>`;
+    }
+  })();
+</script>
+</body>
+</html>
