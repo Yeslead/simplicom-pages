@@ -176,11 +176,11 @@
 
   // Contrôle d'intégrité : si le candidat quitte la page pendant l'appel (autre onglet, autre fenêtre, autre application),
   // on note le moment et la durée, puis on prend une capture à son retour. Rien n'est affiché au candidat.
-  let partiLe = null;
-  function quitte() { if (connecteLe && !partiLe) partiLe = Date.now(); }
+  let partiLe = null, partiA = 0;
+  function quitte() { if (connecteLe && !partiLe) { partiLe = Date.now(); partiA = (partiLe - connecteLe) / 1000; } }
   function revient() {
     if (!partiLe) return;
-    const duree_s = (Date.now() - partiLe) / 1000, a_s = connecteLe ? (partiLe - connecteLe) / 1000 : 0;
+    const duree_s = (Date.now() - partiLe) / 1000, a_s = partiA;
     partiLe = null;
     if (duree_s < 1) return;
     fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "onglet", partie, a_s, duree_s }) }).catch(() => {});
