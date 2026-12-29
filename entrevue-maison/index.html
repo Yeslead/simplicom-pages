@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrevue (essai) · Simplicom Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bleu:#1D99FF; --bleu2:#188bf6; --encre:#33404F; --fond:#F6F9FC; --ligne:#E4EBF3; --gris:#8D9DB2; --vert:#15803d; --rouge:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter', system-ui, sans-serif; background:var(--fond); color:var(--encre); }
+  header { background:#fff; border-bottom:1px solid var(--ligne); padding:18px 16px; text-align:center; }
+  header img { max-width:520px; width:100%; height:auto; }
+  main { max-width:640px; margin:28px auto; padding:0 16px; }
+  .carte { background:#fff; border:1px solid var(--ligne); border-radius:16px; padding:28px; box-shadow:0 4px 18px rgba(51,64,79,.06); }
+  .etapes { display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap; }
+  .etape { flex:1; min-width:110px; text-align:center; font-size:.8rem; font-weight:600; padding:8px 6px; border-radius:999px; background:var(--fond); color:var(--gris); border:1px solid var(--ligne); }
+  .etape.active { background:var(--bleu); color:#fff; border-color:var(--bleu); }
+  .etape.fait { background:#e7f6ec; color:var(--vert); border-color:#c9ebd4; }
+  .progres { margin:-10px 0 22px; }
+  .progres .rail { height:8px; border-radius:999px; background:var(--ligne); overflow:hidden; }
+  .progres .rempli { height:100%; width:0; background:var(--bleu); border-radius:999px; }
+  .progres .texte { display:flex; justify-content:space-between; font-size:.8rem; color:var(--gris); margin-top:6px; }
+  h1 { font-size:1.45rem; margin:0 0 10px; }
+  h2.sous-titre { font-size:1.02rem; margin:22px 0 8px; }
+  p { line-height:1.6; margin:0 0 14px; }
+  .petit { color:var(--gris); font-size:.92rem; }
+  ol.parcours { margin:0 0 6px; padding-left:20px; line-height:1.65; }
+  ol.parcours li { margin-bottom:8px; }
+  ul.conseils { margin:0 0 18px; padding-left:20px; line-height:1.7; }
+  button { font:inherit; font-weight:600; font-size:1.05rem; padding:14px 28px; border:0; border-radius:10px; cursor:pointer; background:var(--bleu); color:#fff; width:100%; }
+  button:hover { background:var(--bleu2); }
+  button:disabled { opacity:.55; cursor:default; }
+  .direct { margin-top:4px; padding:18px 14px; border-radius:12px; background:var(--fond); border:1px solid var(--ligne); display:none; }
+  .direct.on { display:block; }
+  .onde { display:flex; gap:4px; align-items:center; justify-content:center; height:40px; margin-bottom:8px; }
+  .onde span { width:5px; border-radius:3px; background:var(--bleu); animation:o 1s ease-in-out infinite; }
+  .onde span:nth-child(2){animation-delay:.1s}.onde span:nth-child(3){animation-delay:.2s}.onde span:nth-child(4){animation-delay:.3s}.onde span:nth-child(5){animation-delay:.4s}
+  @keyframes o { 0%,100%{height:8px} 50%{height:34px} }
+  #statut { text-align:center; color:var(--gris); font-size:.9rem; margin-top:8px; }
+  .erreur { color:var(--rouge); font-weight:500; margin-top:12px; }
+  .cache { display:none; }
+  .delai { background:#fff7e6; border:1px solid #ffd591; color:#8a5300; border-radius:12px; padding:12px 14px; margin:0 0 16px; line-height:1.5; }
+  .camera { margin:0 0 16px; padding:14px; border:1px dashed var(--ligne); border-radius:12px; text-align:center; }
+  .camera video { width:200px; max-width:60%; border-radius:10px; background:#000; display:none; margin:0 auto 8px; }
+  .camera.on video { display:block; }
+  .camera.on #camBtn { display:none; }
+  .camera .ok { color:var(--vert); font-weight:600; display:none; }
+  .camera.on .ok { display:block; }
+  .camera.mini { position:fixed; right:12px; bottom:12px; z-index:5; background:#fff; padding:6px; border-style:solid; box-shadow:0 4px 18px rgba(51,64,79,.15); }
+  .camera.mini video { width:110px; max-width:none; margin:0; }
+  .camera.mini .ok, .camera.mini p { display:none !important; }
+  button.sec { background:#fff; color:var(--encre); border:1px solid var(--ligne); font-weight:600; font-size:.95rem; padding:10px 18px; width:auto; }
+  footer { text-align:center; color:var(--gris); font-size:.8rem; margin:24px 0; }
+</style>
+</head>
+<body>
+<header><img src="https://assets.cdn.filesafe.space/8tBVoOJybltFfQsjprge/media/663a86eb7924156662d9a0f2.png" alt="SimplyPay · Simplicom · Yes Leads"></header>
+<main>
+  <div style="background:#fff3cd;border:1px solid #ffd591;color:#7a5200;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:14px;text-align:center">PAGE D'ESSAI · plateforme maison (ElevenLabs) · aucun vrai candidat</div>
+  <div class="carte">
+    <div class="etapes" id="etapes"></div>
+    <!-- Barre de progression (modèle pour toutes nos entrevues, JP 19 déc. 2026) -->
+    <div class="progres cache" id="progres">
+      <div class="rail"><div class="rempli" id="rempli"></div></div>
+      <div class="texte"><span id="progresEtape"></span><span id="progresPct"></span></div>
+    </div>
+
+    <section id="chargement"><p class="petit">Chargement…</p></section>
+
+    <!-- Accueil : textes tirés de la fiche du poste (table « postes » du moteur) -->
+    <section id="accueil" class="cache">
+      <h1 id="bonjour">Bienvenue !</h1>
+      <p id="intro"></p>
+      <p class="petit" id="introAutre" style="margin-top:-6px"></p>
+
+      <h2 class="sous-titre">Comment ça se passe</h2>
+      <ol class="parcours" id="parcours"></ol>
+
+      <h2 class="sous-titre">Avec qui vous parlez</h2>
+      <p>La pré-entrevue se fait avec notre <strong>assistant d'entrevue</strong>, une intelligence artificielle. Parlez-lui naturellement, comme lors d'un appel. La conversation est enregistrée pour que notre équipe de recrutement puisse l'écouter.</p>
+
+      <h2 class="sous-titre">Pour bien réussir</h2>
+      <ul class="conseils">
+        <li>Installez-vous dans un endroit calme, avec un casque ou des écouteurs si possible.</li>
+        <li>Utilisez un ordinateur ou un téléphone avec un micro, dans Chrome de préférence.</li>
+        <li><strong>Votre caméra doit rester activée pendant toute l'entrevue</strong> : elle sert à confirmer votre identité. Soyez présentable.</li>
+        <li>Répondez avec des <strong>exemples concrets que vous avez vécus</strong>.</li>
+        <li>Prenez votre temps : il n'y a pas de limite pour réfléchir avant de répondre.</li>
+      </ul>
+      <div class="delai"><strong>Important : une fois l'entrevue commencée, vous avez 24 heures pour la terminer au complet</strong> (toutes les parties). Passé ce délai, votre candidature ne pourra pas être retenue. Prévoyez donc le temps nécessaire avant de commencer.</div>
+      <p class="petit">Quand vous êtes prêt, activez votre caméra, puis cliquez sur le bouton et autorisez l'accès au micro.</p>
+      <button id="goAccueil" disabled>Commencer</button>
+    </section>
+
+    <!-- Transition entre deux parties : seul bouton « Continuer » -->
+    <section id="transition" class="cache">
+      <h1 id="transTitre">Partie terminée, merci !</h1>
+      <p id="transTexte"></p>
+      <p class="petit" id="transAutre"></p>
+      <div class="delai" id="transDelai"></div>
+      <button id="goTransition" disabled>Continuer · Continue</button>
+    </section>
+
+    <section id="fin" class="cache">
+      <h1>Merci ! Thank you!</h1>
+      <p id="finTexte"></p>
+    </section>
+
+    <section id="erreurLien" class="cache">
+      <h1>Lien non valide</h1>
+      <p id="msgErreur">Ce lien d'entrevue n'est pas valide ou a expiré. Utilisez le lien exact reçu dans votre courriel d'invitation. Si le problème persiste, répondez à ce courriel et notre équipe vous aidera.</p>
+    </section>
+
+    <!-- Caméra obligatoire -->
+    <div class="camera cache" id="camera">
+      <video id="video" autoplay playsinline muted></video>
+      <p class="ok">Caméra activée ✓</p>
+      <p class="petit" id="camMsg">La caméra est obligatoire pour faire l'entrevue.</p>
+      <button class="sec" id="camBtn">Activer ma caméra</button>
+    </div>
+
+    <!-- Pendant l'entrevue : aucun bouton (standard JP, 17 déc. 2026) ; audio seulement, sans sous-titres (JP, 21 déc. 2026) -->
+    <div class="direct" id="direct">
+      <div class="onde"><span></span><span></span><span></span><span></span><span></span></div>
+      <div id="statut"></div>
+    </div>
+    <div class="erreur" id="err"></div>
+  </div>
+  <footer>Simplicom Group · Laval (Québec), Canada</footer>
+</main>
+
+<script type="module">
+  // PAGE D'ESSAI de la plateforme maison (Agent Plateforme Entrevue IA) : voix ElevenLabs Agents, moteur entrevue-maison.
+  import { Conversation } from "https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.45.0/+esm";
+  const MOTEUR = "https://pmsxbccbtipwjvblclth.supabase.co/functions/v1/entrevue-maison";
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const lien = {};
+  for (const k of ["i", "c", "p"]) if (q.get(k)) lien[k] = q.get(k);
+
+  let fiche = null, nb = 0, partie = 1, session = null, finie = false, limite = null, flux = null, minuterie = null, connecteLe = null;
+  const ECRANS = ["chargement", "accueil", "transition", "fin", "erreurLien"];
+  const ecran = (id) => {
+    ECRANS.forEach(e => $(e).classList.toggle("cache", e !== id));
+    const cam = $("camera");
+    cam.classList.toggle("cache", !(id === "accueil" || id === "transition" || id === null));
+    cam.classList.toggle("mini", id === null);
+    if (id === "accueil") $("goAccueil").before(cam);
+    else if (id === "transition") $("goTransition").before(cam);
+    if (id === "fin") arreteCamera();
+    // Déplacer la vidéo dans la page la met en pause : on la relance pour que les captures ne restent pas figées
+    const v = $("video"); if (flux && v.paused) v.play().catch(() => {});
+  };
+
+  // ---- Caméra
+  async function activeCamera() {
+    try {
+      flux = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, facingMode: "user" }, audio: false });
+      $("video").srcObject = flux; $("camera").classList.add("on");
+      $("goAccueil").disabled = false; $("goTransition").disabled = false; $("camMsg").textContent = "";
+    } catch (e) {
+      $("camMsg").textContent = "Impossible d'activer la caméra. Autorisez-la dans votre navigateur (icône à gauche de l'adresse), puis réessayez.";
+    }
+  }
+  function arreteCamera() { clearInterval(minuterie); if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; }
+  async function verif() {
+    const v = $("video"); if (!flux || !v.videoWidth) return;
+    if (v.paused) { try { await v.play(); } catch (e) {} }
+    const w = 480, h = Math.round(v.videoHeight * w / v.videoWidth);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    c.getContext("2d").drawImage(v, 0, 0, w, h);
+    const image = c.toDataURL("image/jpeg", 0.7);
+    try { await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "photo", partie, image }) }); } catch (e) {}
+  }
+  $("camBtn").onclick = activeCamera;
+
+  // Contrôle d'intégrité : si le candidat quitte la page pendant l'appel (autre onglet, autre fenêtre, autre application),
+  // on note le moment et la durée, puis on prend une capture à son retour. Rien n'est affiché au candidat.
+  let partiLe = null, partiA = 0;
+  function quitte() { if (connecteLe && !partiLe) { partiLe = Date.now(); partiA = (partiLe - connecteLe) / 1000; } }
+  function revient() {
+    if (!partiLe) return;
+    const duree_s = (Date.now() - partiLe) / 1000, a_s = partiA;
+    partiLe = null;
+    if (duree_s < 1) return;
+    fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "onglet", partie, a_s, duree_s }) }).catch(() => {});
+    if (connecteLe) verif();
+  }
+  document.addEventListener("visibilitychange", () => document.hidden ? quitte() : revient());
+  window.addEventListener("blur", quitte);
+  window.addEventListener("focus", revient);
+
+  function etapes(courante) {
+    const box = $("etapes"); box.innerHTML = "";
+    fiche.parties.forEach((x, k) => {
+      const d = document.createElement("div");
+      d.className = "etape" + (k + 1 === courante ? " active" : k + 1 < courante ? " fait" : "");
+      d.textContent = `Partie ${k + 1} · ${x.label}`; box.appendChild(d);
+    });
+    const f = document.createElement("div");
+    f.className = "etape" + (courante > nb ? " active" : ""); f.textContent = "Terminé"; box.appendChild(f);
+    // Barre : parties terminées sur le total
+    const faites = Math.min(courante - 1, nb), pct = Math.round(100 * faites / nb);
+    $("progres").classList.remove("cache");
+    $("rempli").style.width = pct + "%";
+    $("progresEtape").textContent = courante > nb ? "Entrevue terminée" : `Partie ${courante} sur ${nb}`;
+    $("progresPct").textContent = `${pct} %`;
+  }
+
+  function montreAccueil(prenom) {
+    $("bonjour").textContent = `Bienvenue, ${prenom} !`;
+    $("intro").innerHTML = fiche.intro_html;
+    $("introAutre").textContent = fiche.intro_autre_langue || "";
+    const ol = $("parcours"); ol.innerHTML = "";
+    fiche.parties.forEach((x) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${x.titre} · ${x.duree_texte || `environ ${x.duree_min} minutes`}.</strong> ${x.contenu}`;
+      ol.appendChild(li);
+    });
+    const li = document.createElement("li"); li.innerHTML = fiche.suite_html; ol.appendChild(li);
+    $("goAccueil").textContent = `Commencer la partie 1 (${fiche.parties[0].langue})`;
+    etapes(1); ecran("accueil");
+  }
+
+  function montreTransition(n) {
+    const x = fiche.parties[n - 1];
+    $("transTitre").textContent = `Partie ${n - 1} terminée, merci !`;
+    $("transTexte").innerHTML = `<strong>Partie ${n} sur ${nb} : ${x.titre.replace(/^Partie \d+, /, "")}, ${x.duree_texte || `environ ${x.duree_min} minutes`}.</strong> ${x.contenu}`;
+    $("transDelai").innerHTML = limite ? `Rappel : vous avez jusqu'au <strong>${new Date(limite).toLocaleString("fr-CA", { dateStyle: "long", timeStyle: "short" })}</strong> (heure de votre appareil) pour terminer l'entrevue.` : "";
+    $("transDelai").style.display = limite ? "block" : "none";
+    $("transAutre").textContent = x.transition_html || "";
+    etapes(n); ecran("transition");
+  }
+
+  function montreFin() { $("finTexte").innerHTML = fiche.fin_html; etapes(nb + 1); ecran("fin"); }
+
+  async function init() {
+    try {
+      const r = await fetch(`${MOTEUR}?${new URLSearchParams(lien)}`);
+      const d = await r.json();
+      if (!r.ok) {
+        if (d.erreur === "lien_expire") $("msgErreur").textContent = "Ce lien d'entrevue a expiré. Répondez au courriel d'invitation pour en recevoir un nouveau.";
+        return ecran("erreurLien");
+      }
+      fiche = d.poste; nb = fiche.parties.length; limite = d.limite;
+      if (d.partie_suivante === 0) return montreFin();
+      partie = d.partie_suivante;
+      if (partie === 1) montreAccueil(d.prenom); else montreTransition(partie);
+    } catch (e) { ecran("erreurLien"); }
+  }
+
+  // Fin d'une tentative. Seule une fin voulue par l'IA (elle raccroche après ses mots de clôture) termine la partie.
+  // Toute autre fin (coupure, page, erreur) est envoyée au moteur, qui applique la règle des tentatives de JP (27 déc.) :
+  // reprise de la partie depuis le début, ou partie close avec ce qu'on a.
+  let convId = null;
+  function reprise(msg) {
+    if (partie === 1) ecran("accueil"); else montreTransition(partie);
+    if (partie > 1) $("transTitre").textContent = `Partie ${partie} sur ${nb}`;
+    $("goAccueil").disabled = !flux; $("goTransition").disabled = !flux;
+    $("err").textContent = msg;
+  }
+  function suivante() { if (partie < nb) { partie += 1; montreTransition(partie); } else montreFin(); }
+  async function finTentative(details) {
+    if (finie) return; finie = true; session = null; clearInterval(minuterie);
+    $("direct").classList.remove("on");
+    const duree_s = connecteLe ? Math.round((Date.now() - connecteLe) / 1000) : 0;
+    const r = details?.reason;
+    const raison = !connecteLe ? "aucune_connexion" : r === "agent" ? "agent" : r === "user" ? "page" : r === "error" ? "erreur" : "coupure";
+    connecteLe = null;
+    const conversation_id = convId; convId = null;
+    $("statut").textContent = "Un instant…";
+    try {
+      const rep = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "fin_tentative", partie, conversation_id, raison, duree_s }) });
+      const d = await rep.json();
+      if (d.suite === "reprise") return reprise(`La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie} depuis le début.`);
+      if (d.suite === "partie_suivante") return suivante();
+      reprise(`La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie}.`);
+    } catch (e) {
+      reprise("La connexion a été interrompue. Vérifiez votre connexion Internet, puis cliquez sur le bouton pour reprendre.");
+    }
+  }
+
+  async function demarre(btn) {
+    $("err").textContent = "";
+    if (!flux) { $("err").textContent = "Activez d'abord votre caméra."; return; }
+    btn.disabled = true; finie = false;
+    try {
+      const r = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, partie }) });
+      const d = await r.json();
+      if (d.partie_close) { btn.disabled = false; return suivante(); }
+      if (!r.ok || !d.token) throw new Error(d.erreur || "serveur");
+      if (d.limite) limite = d.limite;
+      convId = d.conversation_id || null;
+      ecran(null); $("direct").classList.add("on"); $("statut").textContent = "Connexion…";
+      session = await Conversation.startSession({
+        conversationToken: d.token,
+        connectionType: "webrtc",
+        dynamicVariables: d.variables || {},
+        onConnect: (x) => {
+          connecteLe = Date.now(); convId = convId || x?.conversationId || null;
+          $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000);
+          fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "debut_tentative", conversation_id: convId }) }).catch(() => {});
+        },
+        onDisconnect: (details) => finTentative(details),
+        onError: (e) => { console.error(e); },
+      });
+      if (!convId && session?.getId) convId = session.getId();
+    } catch (e) {
+      $("direct").classList.remove("on"); ecran(partie === 1 ? "accueil" : "transition"); btn.disabled = false;
+      $("err").textContent = "Impossible de démarrer l'entrevue. Vérifiez votre connexion et l'accès au micro, puis réessayez.";
+      console.error(e);
+    }
+  }
+
+  $("goAccueil").onclick = () => demarre($("goAccueil"));
+  $("goTransition").onclick = () => demarre($("goTransition"));
+  init();
+</script>
+</body>
+</html>
