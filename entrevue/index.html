@@ -289,13 +289,17 @@
   // elle-même, après 2,5 s de vraie écoute et jamais avant la durée estimée de la phrase (≈ 14 caractères/s) : sinon l'IA attend
   // le candidat ou répète sa fin. Toute autre fin = coupure : le moteur (action "fin_tentative") applique la règle des reprises.
   let convId = null, finAnnoncee = false, raccrochageVoulu = false, minuterieFin = null, finAnnonceeA = 0, dureeFinMs = 0;
+  // Micro muet (bogue B-005, 31 déc.) : si aucun vrai mot du candidat n'est entendu dans les 45 s après la connexion,
+  // on coupe et on lui demande de vérifier son micro. Avant 75 s, la coupure ne compte jamais comme une reprise.
+  const MICRO_S = 45; // le 1er message de l'IA dure environ 15 s ; la réponse du candidat arrive à la fin de son tour
+  let entendu = false, microMuet = false, minuterieMicro = null;
   const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, " ").replace(/\s+/g, " ");
   async function finTentative(details) {
-    if (finie) return; finie = true; session = null; clearInterval(minuterie); clearTimeout(minuterieFin);
+    if (finie) return; finie = true; session = null; clearInterval(minuterie); clearTimeout(minuterieFin); clearTimeout(minuterieMicro);
     $("direct").classList.remove("on");
     const duree_s = connecteLe ? Math.round((Date.now() - connecteLe) / 1000) : 0;
     const r = details?.reason;
-    const raison = !connecteLe ? "aucune_connexion" : (r === "agent" || raccrochageVoulu) ? "agent" : r === "user" ? "page" : r === "error" ? "erreur" : "coupure";
+    const raison = !connecteLe ? "aucune_connexion" : microMuet ? "micro" : (r === "agent" || raccrochageVoulu) ? "agent" : r === "user" ? "page" : r === "error" ? "erreur" : "coupure";
     connecteLe = null;
     const conversation_id = convId; convId = null;
     $("statut").textContent = "Un instant…";
@@ -307,6 +311,7 @@
         if (d.incomplete) $("err").textContent = "La connexion a de nouveau été interrompue. Cette partie est terminée avec les réponses déjà données.";
         return;
       }
+      if (raison === "micro") return reprise(`Nous ne vous entendons pas. Vérifiez que votre micro est branché et autorisé (icône à gauche de l'adresse), puis cliquez sur le bouton pour recommencer la partie ${partie}.`);
       reprise(`La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie} depuis le début.`);
     } catch (e) {
       reprise("La connexion a été interrompue. Vérifiez votre connexion Internet, puis cliquez sur le bouton pour reprendre.");
@@ -314,7 +319,7 @@
   }
   async function demarreMaison(Conversation, d) {
     convId = d.conversation_id || null;
-    finAnnoncee = false; raccrochageVoulu = false;
+    finAnnoncee = false; raccrochageVoulu = false; entendu = false; microMuet = false; clearTimeout(minuterieMicro);
     const phraseFin = norm(fiche.parties[partie - 1]?.phrase_fin);
     session = await Conversation.startSession({
       conversationToken: d.token,
@@ -324,9 +329,11 @@
         connecteLe = Date.now(); convId = convId || x?.conversationId || null;
         $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000);
         fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "debut_tentative", conversation_id: convId }) }).catch(() => {});
+        minuterieMicro = setTimeout(() => { if (!entendu && session && !finie) { microMuet = true; try { session?.endSession(); } catch (e) {} } }, MICRO_S * 1000);
       },
       onMessage: (m) => {
         const qui = m?.source ?? m?.role;
+        if ((qui === "user") && /\p{L}{2,}/u.test(String(m?.message || ""))) { entendu = true; clearTimeout(minuterieMicro); }
         if (phraseFin && (qui === "ai" || qui === "agent") && norm(m?.message).includes(phraseFin) && !finAnnoncee) {
           finAnnoncee = true; finAnnonceeA = Date.now(); dureeFinMs = String(m?.message || "").length / 14 * 1000;
         }
