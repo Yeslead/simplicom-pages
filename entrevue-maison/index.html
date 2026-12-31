@@ -256,6 +256,10 @@
   // Toute autre fin (coupure, page, erreur) est envoyée au moteur, qui applique la règle des tentatives de JP (27 déc.) :
   // reprise de la partie depuis le début, ou partie close avec ce qu'on a.
   let convId = null;
+  // Raccrochage par la page : dès que l'IA a fini de dire sa phrase de fin (fiche : parties[n].phrase_fin), la page termine
+  // l'appel elle-même. Ça évite que l'IA attende le candidat ou répète sa fin (essais de JP, 30-31 déc.).
+  let finAnnoncee = false, raccrochageVoulu = false;
+  const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, " ").replace(/\s+/g, " ");
   function reprise(msg) {
     if (partie === 1) ecran("accueil"); else montreTransition(partie);
     if (partie > 1) $("transTitre").textContent = `Partie ${partie} sur ${nb}`;
@@ -268,7 +272,7 @@
     $("direct").classList.remove("on");
     const duree_s = connecteLe ? Math.round((Date.now() - connecteLe) / 1000) : 0;
     const r = details?.reason;
-    const raison = !connecteLe ? "aucune_connexion" : r === "agent" ? "agent" : r === "user" ? "page" : r === "error" ? "erreur" : "coupure";
+    const raison = !connecteLe ? "aucune_connexion" : (r === "agent" || raccrochageVoulu) ? "agent" : r === "user" ? "page" : r === "error" ? "erreur" : "coupure";
     connecteLe = null;
     const conversation_id = convId; convId = null;
     $("statut").textContent = "Un instant…";
@@ -294,6 +298,8 @@
       if (!r.ok || !d.token) throw new Error(d.erreur || "serveur");
       if (d.limite) limite = d.limite;
       convId = d.conversation_id || null;
+      finAnnoncee = false; raccrochageVoulu = false;
+      const phraseFin = norm(fiche.parties[partie - 1]?.phrase_fin);
       ecran(null); $("direct").classList.add("on"); $("statut").textContent = "Connexion…";
       session = await Conversation.startSession({
         conversationToken: d.token,
@@ -303,6 +309,16 @@
           connecteLe = Date.now(); convId = convId || x?.conversationId || null;
           $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000);
           fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "debut_tentative", conversation_id: convId }) }).catch(() => {});
+        },
+        onMessage: (m) => {
+          const qui = m?.source ?? m?.role;
+          if (phraseFin && (qui === "ai" || qui === "agent") && norm(m?.message).includes(phraseFin)) finAnnoncee = true;
+        },
+        onModeChange: (m) => {
+          if (finAnnoncee && (m?.mode ?? m) === "listening" && session && !raccrochageVoulu) {
+            raccrochageVoulu = true;
+            setTimeout(() => { try { session?.endSession(); } catch (e) {} }, 400);
+          }
         },
         onDisconnect: (details) => finTentative(details),
         onError: (e) => { console.error(e); },
