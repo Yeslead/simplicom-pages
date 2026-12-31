@@ -258,7 +258,7 @@
   let convId = null;
   // Raccrochage par la page : dès que l'IA a fini de dire sa phrase de fin (fiche : parties[n].phrase_fin), la page termine
   // l'appel elle-même. Ça évite que l'IA attende le candidat ou répète sa fin (essais de JP, 30-31 déc.).
-  let finAnnoncee = false, raccrochageVoulu = false;
+  let finAnnoncee = false, raccrochageVoulu = false, minuterieFin = null;
   const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, " ").replace(/\s+/g, " ");
   function reprise(msg) {
     if (partie === 1) ecran("accueil"); else montreTransition(partie);
@@ -314,10 +314,13 @@
           const qui = m?.source ?? m?.role;
           if (phraseFin && (qui === "ai" || qui === "agent") && norm(m?.message).includes(phraseFin)) finAnnoncee = true;
         },
+        // L'IA repasse brièvement en « écoute » entre deux morceaux de phrase : on attend 2,5 s de vraie écoute avant de raccrocher
+        // (3e essai de JP, 31 déc. : la phrase de fin était coupée).
         onModeChange: (m) => {
-          if (finAnnoncee && (m?.mode ?? m) === "listening" && session && !raccrochageVoulu) {
-            raccrochageVoulu = true;
-            setTimeout(() => { try { session?.endSession(); } catch (e) {} }, 400);
+          const mode = m?.mode ?? m;
+          clearTimeout(minuterieFin);
+          if (finAnnoncee && mode === "listening" && session && !raccrochageVoulu) {
+            minuterieFin = setTimeout(() => { raccrochageVoulu = true; try { session?.endSession(); } catch (e) {} }, 2500);
           }
         },
         onDisconnect: (details) => finTentative(details),
