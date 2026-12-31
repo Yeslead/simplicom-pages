@@ -131,7 +131,11 @@
 </main>
 
 <script type="module">
-  import { Conversation } from "https://simplicom.crew.talkpush.com/sdk/v1/interview-api.js";
+  // Deux fournisseurs de voix (31 déc. 2026) : le moteur dit lequel sert l'invitation. Le SDK est chargé seulement au besoin.
+  const SDK = {
+    talkpush: () => import("https://simplicom.crew.talkpush.com/sdk/v1/interview-api.js"),
+    maison: () => import("https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.45.0/+esm"),
+  };
   const MOTEUR = "https://pmsxbccbtipwjvblclth.supabase.co/functions/v1/entrevue";
   const $ = (id) => document.getElementById(id);
   const q = new URLSearchParams(location.search);
@@ -280,6 +284,69 @@
     reprise(`La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie}.`);
   }
 
+  // ---- Plateforme maison (ElevenLabs Agents), recette validée par JP le 31 déc. 2026 ----
+  // Seule une fin voulue par l'IA termine la partie. Dès que l'IA a dit sa phrase de fin (fiche : phrase_fin), la page raccroche
+  // elle-même, après 2,5 s de vraie écoute et jamais avant la durée estimée de la phrase (≈ 14 caractères/s) : sinon l'IA attend
+  // le candidat ou répète sa fin. Toute autre fin = coupure : le moteur (action "fin_tentative") applique la règle des reprises.
+  let convId = null, finAnnoncee = false, raccrochageVoulu = false, minuterieFin = null, finAnnonceeA = 0, dureeFinMs = 0;
+  const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, " ").replace(/\s+/g, " ");
+  async function finTentative(details) {
+    if (finie) return; finie = true; session = null; clearInterval(minuterie); clearTimeout(minuterieFin);
+    $("direct").classList.remove("on");
+    const duree_s = connecteLe ? Math.round((Date.now() - connecteLe) / 1000) : 0;
+    const r = details?.reason;
+    const raison = !connecteLe ? "aucune_connexion" : (r === "agent" || raccrochageVoulu) ? "agent" : r === "user" ? "page" : r === "error" ? "erreur" : "coupure";
+    connecteLe = null;
+    const conversation_id = convId; convId = null;
+    $("statut").textContent = "Un instant…";
+    try {
+      const rep = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "fin_tentative", partie, conversation_id, raison, duree_s }) });
+      const d = await rep.json();
+      if (d.suite === "partie_suivante") {
+        partieSuivante();
+        if (d.incomplete) $("err").textContent = "La connexion a de nouveau été interrompue. Cette partie est terminée avec les réponses déjà données.";
+        return;
+      }
+      reprise(`La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie} depuis le début.`);
+    } catch (e) {
+      reprise("La connexion a été interrompue. Vérifiez votre connexion Internet, puis cliquez sur le bouton pour reprendre.");
+    }
+  }
+  async function demarreMaison(Conversation, d) {
+    convId = d.conversation_id || null;
+    finAnnoncee = false; raccrochageVoulu = false;
+    const phraseFin = norm(fiche.parties[partie - 1]?.phrase_fin);
+    session = await Conversation.startSession({
+      conversationToken: d.token,
+      connectionType: "webrtc",
+      dynamicVariables: d.variables || {},
+      onConnect: (x) => {
+        connecteLe = Date.now(); convId = convId || x?.conversationId || null;
+        $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000);
+        fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "debut_tentative", conversation_id: convId }) }).catch(() => {});
+      },
+      onMessage: (m) => {
+        const qui = m?.source ?? m?.role;
+        if (phraseFin && (qui === "ai" || qui === "agent") && norm(m?.message).includes(phraseFin) && !finAnnoncee) {
+          finAnnoncee = true; finAnnonceeA = Date.now(); dureeFinMs = String(m?.message || "").length / 14 * 1000;
+        }
+      },
+      onModeChange: (m) => {
+        const mode = m?.mode ?? m;
+        clearTimeout(minuterieFin);
+        if (finAnnoncee && mode === "listening" && session && !raccrochageVoulu) {
+          const attente = Math.max(2500, finAnnonceeA + dureeFinMs - Date.now() + 1000);
+          minuterieFin = setTimeout(() => { raccrochageVoulu = true; try { session?.endSession(); } catch (e) {} }, attente);
+        }
+      },
+      onDisconnect: (details) => finTentative(details),
+      // Filet de sécurité si onDisconnect ne vient pas (comme pour Talkpush) : on laisse d'abord la chance à onDisconnect
+      onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") setTimeout(() => finTentative(), 1500); },
+      onError: (e) => { $("err").textContent = "Un problème technique est survenu. Rechargez la page pour reprendre."; console.error(e); },
+    });
+    if (!convId && session?.getId) convId = session.getId();
+  }
+
   async function demarre(btn) {
     $("err").textContent = "";
     if (!flux) { $("err").textContent = "Activez d'abord votre caméra."; return; }
@@ -287,9 +354,12 @@
     try {
       const r = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, partie }) });
       const d = await r.json();
+      if (d.partie_close) { btn.disabled = false; return partieSuivante(); }
       if (!r.ok || !d.token) throw new Error(d.erreur || "serveur");
       if (d.limite) limite = d.limite;
       ecran(null); $("direct").classList.add("on"); $("statut").textContent = "Connexion…";
+      const { Conversation } = await SDK[d.fournisseur === "maison" ? "maison" : "talkpush"]();
+      if (d.fournisseur === "maison") return await demarreMaison(Conversation, d);
       session = await Conversation.startSession({
         conversationToken: d.token,
         onConnect: () => { connecteLe = Date.now(); $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000); },
