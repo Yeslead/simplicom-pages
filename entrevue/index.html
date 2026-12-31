@@ -249,22 +249,35 @@
     } catch (e) { ecran("erreurLien"); }
   }
 
-  // Une coupure avant la connexion ou dans les premières secondes n'est pas une partie terminée :
-  // le candidat reste sur la même partie et la reprend (bogue du test de Soumaya, 18 déc. 2026).
+  // Fin d'une partie (règle des reprises de JP, 27-31 déc. 2026). Le SDK donne la raison de la fin :
+  // "agent" = l'IA a raccroché (vraie fin) ; "network" / "user" / "error" = coupure. Une coupure n'est jamais une fin de partie :
+  // le moteur (action "coupure") décide si le candidat reprend la partie depuis le début ou si la partie est close.
+  // Sans raison (ancien SDK) : comme avant, une coupure dans les 30 premières secondes n'est pas une fin.
   const MIN_PARTIE_S = 30;
-  function finPartie() {
+  function partieSuivante() { if (partie < nb) { partie += 1; montreTransition(partie); } else montreFin(); }
+  function reprise(msg) {
+    if (partie === 1) ecran("accueil"); else montreTransition(partie);
+    if (partie > 1) $("transTitre").textContent = `Partie ${partie} sur ${nb}`;
+    $("goAccueil").disabled = !flux; $("goTransition").disabled = !flux;
+    $("err").textContent = msg;
+  }
+  async function finPartie(raison) {
     if (finie) return; finie = true; session = null; clearInterval(minuterie);
     $("direct").classList.remove("on");
     const duree = connecteLe ? (Date.now() - connecteLe) / 1000 : 0;
     connecteLe = null;
-    if (duree < MIN_PARTIE_S) {
-      if (partie === 1) ecran("accueil"); else montreTransition(partie);
-      if (partie > 1) $("transTitre").textContent = `Partie ${partie} sur ${nb}`;
-      $("goAccueil").disabled = !flux; $("goTransition").disabled = !flux;
-      $("err").textContent = `La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie}.`;
+    if (raison === "agent" || (raison === undefined && duree >= MIN_PARTIE_S)) return partieSuivante();
+    let suite = "reprendre";
+    try {
+      const r = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "coupure", partie, duree_s: duree, raison: raison ?? "inconnue" }) });
+      suite = (await r.json()).suite ?? "reprendre";
+    } catch (e) {}
+    if (suite === "passer") {
+      partieSuivante();
+      $("err").textContent = "La connexion a de nouveau été interrompue. Cette partie est terminée avec les réponses déjà données.";
       return;
     }
-    if (partie < nb) { partie += 1; montreTransition(partie); } else montreFin();
+    reprise(`La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie}.`);
   }
 
   async function demarre(btn) {
@@ -280,8 +293,9 @@
       session = await Conversation.startSession({
         conversationToken: d.token,
         onConnect: () => { connecteLe = Date.now(); $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000); },
-        onDisconnect: () => finPartie(),
-        onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") finPartie(); },
+        onDisconnect: (d) => finPartie(d?.reason),
+        // Filet de sécurité si onDisconnect ne vient pas : on laisse d'abord la chance à onDisconnect de donner la raison
+        onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") setTimeout(() => finPartie(), 1500); },
         onError: (e) => { $("err").textContent = "Un problème technique est survenu. Rechargez la page pour reprendre."; console.error(e); },
       });
     } catch (e) {
