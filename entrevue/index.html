@@ -66,30 +66,30 @@
       <div class="texte"><span id="progresEtape"></span><span id="progresPct"></span></div>
     </div>
 
-    <section id="chargement"><p class="petit">Chargement…</p></section>
+    <section id="chargement"><p class="petit">Chargement… · Loading…</p></section>
 
     <!-- Accueil : textes tirés de la fiche du poste (table « postes » du moteur) -->
     <section id="accueil" class="cache">
-      <h1 id="bonjour">Bienvenue !</h1>
+      <h1 id="bonjour" data-t="bienvenue">Bienvenue !</h1>
       <p id="intro"></p>
       <p class="petit" id="introAutre" style="margin-top:-6px"></p>
 
-      <h2 class="sous-titre">Comment ça se passe</h2>
+      <h2 class="sous-titre" data-t="comment">Comment ça se passe</h2>
       <ol class="parcours" id="parcours"></ol>
 
-      <h2 class="sous-titre">Avec qui vous parlez</h2>
-      <p>La pré-entrevue se fait avec notre <strong>assistant d'entrevue</strong>, une intelligence artificielle. Parlez-lui naturellement, comme lors d'un appel. La conversation est enregistrée pour que notre équipe de recrutement puisse l'écouter.</p>
+      <h2 class="sous-titre" data-t="avecQui">Avec qui vous parlez</h2>
+      <p data-t="avecQuiTexte">La pré-entrevue se fait avec notre <strong>assistant d'entrevue</strong>, une intelligence artificielle. Parlez-lui naturellement, comme lors d'un appel. La conversation est enregistrée pour que notre équipe de recrutement puisse l'écouter.</p>
 
-      <h2 class="sous-titre">Pour bien réussir</h2>
+      <h2 class="sous-titre" data-t="reussir">Pour bien réussir</h2>
       <ul class="conseils">
-        <li>Installez-vous dans un endroit calme, avec un casque ou des écouteurs si possible.</li>
-        <li>Utilisez un ordinateur ou un téléphone avec un micro, dans Chrome de préférence.</li>
-        <li><strong>Votre caméra doit rester activée pendant toute l'entrevue</strong> : elle sert à confirmer votre identité. Soyez présentable.</li>
-        <li>Répondez avec des <strong>exemples concrets que vous avez vécus</strong>.</li>
-        <li>Prenez votre temps : il n'y a pas de limite pour réfléchir avant de répondre.</li>
+        <li data-t="conseil1">Installez-vous dans un endroit calme, avec un casque ou des écouteurs si possible.</li>
+        <li data-t="conseil2">Utilisez un ordinateur ou un téléphone avec un micro, dans Chrome de préférence.</li>
+        <li data-t="conseil3"><strong>Votre caméra doit rester activée pendant toute l'entrevue</strong> : elle sert à confirmer votre identité. Soyez présentable.</li>
+        <li data-t="conseil4">Répondez avec des <strong>exemples concrets que vous avez vécus</strong>.</li>
+        <li data-t="conseil5">Prenez votre temps : il n'y a pas de limite pour réfléchir avant de répondre.</li>
       </ul>
-      <div class="delai"><strong>Important : une fois l'entrevue commencée, vous avez 24 heures pour la terminer au complet</strong> (toutes les parties). Passé ce délai, votre candidature ne pourra pas être retenue. Prévoyez donc le temps nécessaire avant de commencer.</div>
-      <p class="petit">Quand vous êtes prêt, activez votre caméra, puis cliquez sur le bouton et autorisez l'accès au micro.</p>
+      <div class="delai" data-t="delai"><strong>Important : une fois l'entrevue commencée, vous avez 24 heures pour la terminer au complet</strong> (toutes les parties). Passé ce délai, votre candidature ne pourra pas être retenue. Prévoyez donc le temps nécessaire avant de commencer.</div>
+      <p class="petit" data-t="pret">Quand vous êtes prêt, activez votre caméra, puis cliquez sur le bouton et autorisez l'accès au micro.</p>
       <button id="goAccueil" disabled>Commencer</button>
     </section>
 
@@ -99,25 +99,25 @@
       <p id="transTexte"></p>
       <p class="petit" id="transAutre"></p>
       <div class="delai" id="transDelai"></div>
-      <button id="goTransition" disabled>Continuer · Continue</button>
+      <button id="goTransition" disabled data-t="continuer">Continuer · Continue</button>
     </section>
 
     <section id="fin" class="cache">
-      <h1>Merci ! Thank you!</h1>
+      <h1 data-t="merci">Merci ! Thank you!</h1>
       <p id="finTexte"></p>
     </section>
 
     <section id="erreurLien" class="cache">
-      <h1>Lien non valide</h1>
-      <p id="msgErreur">Ce lien d'entrevue n'est pas valide ou a expiré. Utilisez le lien exact reçu dans votre courriel d'invitation. Si le problème persiste, répondez à ce courriel et notre équipe vous aidera.</p>
+      <h1>Lien non valide · Invalid link</h1>
+      <p id="msgErreur">Ce lien d'entrevue n'est pas valide ou a expiré. Utilisez le lien exact reçu dans votre courriel d'invitation. Si le problème persiste, répondez à ce courriel et notre équipe vous aidera.<br><span class="petit">This interview link is invalid or has expired. Use the exact link from your invitation email. If the problem persists, reply to that email and our team will help you.</span></p>
     </section>
 
     <!-- Caméra obligatoire -->
     <div class="camera cache" id="camera">
       <video id="video" autoplay playsinline muted></video>
-      <p class="ok">Caméra activée ✓</p>
-      <p class="petit" id="camMsg">La caméra est obligatoire pour faire l'entrevue.</p>
-      <button class="sec" id="camBtn">Activer ma caméra</button>
+      <p class="ok" data-t="camOk">Caméra activée ✓</p>
+      <p class="petit" id="camMsg" data-t="camMsg">La caméra est obligatoire pour faire l'entrevue.</p>
+      <button class="sec" id="camBtn" data-t="camBtn">Activer ma caméra</button>
     </div>
 
     <!-- Pendant l'entrevue : aucun bouton (standard JP, 17 déc. 2026) ; audio seulement, sans sous-titres (JP, 21 déc. 2026) -->
@@ -143,6 +143,85 @@
   for (const k of ["i", "c", "p"]) if (q.get(k)) lien[k] = q.get(k);
 
   let fiche = null, nb = 0, partie = 1, session = null, finie = false, limite = null, flux = null, minuterie = null, connecteLe = null;
+  // Langue de la page (1er janv. 2027, JP) : anglais si la partie 1 de la fiche est en anglais (parcours anglophone), sinon français.
+  // Une fiche peut forcer la langue avec « langue_page » ("fr" | "en") si le moteur la transmet un jour.
+  let L = "fr";
+  const T = {
+    fr: {
+      bienvenue: "Bienvenue !", comment: "Comment ça se passe", avecQui: "Avec qui vous parlez", reussir: "Pour bien réussir",
+      avecQuiTexte: "La pré-entrevue se fait avec notre <strong>assistant d'entrevue</strong>, une intelligence artificielle. Parlez-lui naturellement, comme lors d'un appel. La conversation est enregistrée pour que notre équipe de recrutement puisse l'écouter.",
+      conseil1: "Installez-vous dans un endroit calme, avec un casque ou des écouteurs si possible.",
+      conseil2: "Utilisez un ordinateur ou un téléphone avec un micro, dans Chrome de préférence.",
+      conseil3: "<strong>Votre caméra doit rester activée pendant toute l'entrevue</strong> : elle sert à confirmer votre identité. Soyez présentable.",
+      conseil4: "Répondez avec des <strong>exemples concrets que vous avez vécus</strong>.",
+      conseil5: "Prenez votre temps : il n'y a pas de limite pour réfléchir avant de répondre.",
+      delai: "<strong>Important : une fois l'entrevue commencée, vous avez 24 heures pour la terminer au complet</strong> (toutes les parties). Passé ce délai, votre candidature ne pourra pas être retenue. Prévoyez donc le temps nécessaire avant de commencer.",
+      pret: "Quand vous êtes prêt, activez votre caméra, puis cliquez sur le bouton et autorisez l'accès au micro.",
+      continuer: "Continuer · Continue", merci: "Merci ! Thank you!",
+      camOk: "Caméra activée ✓", camMsg: "La caméra est obligatoire pour faire l'entrevue.", camBtn: "Activer ma caméra",
+      camErr: "Impossible d'activer la caméra. Autorisez-la dans votre navigateur (icône à gauche de l'adresse), puis réessayez.",
+      etape: (k, label) => `Partie ${k} · ${label}`, termine: "Terminé", entrevueTerminee: "Entrevue terminée",
+      partieSur: (n, nb) => `Partie ${n} sur ${nb}`, bonjour: (p) => `Bienvenue, ${p} !`,
+      environ: (m) => `environ ${m} minutes`, commencer: (x) => `Commencer la partie 1 (${x.langue})`,
+      partieFinie: (n) => `Partie ${n} terminée, merci !`,
+      rappel: (d) => `Rappel : vous avez jusqu'au <strong>${d}</strong> (heure de votre appareil) pour terminer l'entrevue.`, locale: "fr-CA", deuxPoints: " : ",
+      lienExpire: "Ce lien d'entrevue a expiré. Répondez au courriel d'invitation pour en recevoir un nouveau.",
+      close: "La connexion a de nouveau été interrompue. Cette partie est terminée avec les réponses déjà données.",
+      reprendre: (n) => `La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${n}.`,
+      reprendreDebut: (n) => `La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${n} depuis le début.`,
+      microMuet: (n) => `Nous ne vous entendons pas. Vérifiez que votre micro est branché et autorisé (icône à gauche de l'adresse), puis cliquez sur le bouton pour recommencer la partie ${n}.`,
+      reseau: "La connexion a été interrompue. Vérifiez votre connexion Internet, puis cliquez sur le bouton pour reprendre.",
+      instant: "Un instant…", enCours: "Entrevue en cours · parlez naturellement", connexion: "Connexion…",
+      technique: "Un problème technique est survenu. Rechargez la page pour reprendre.",
+      micIphone: "Le micro est bloqué. Sur iPhone : touchez « aA » à gauche de l'adresse, puis « Réglages du site web », et mettez Micro sur « Autoriser ». Rechargez ensuite la page et cliquez de nouveau sur le bouton.",
+      micAndroid: "Le micro est bloqué. Sur Android : touchez le cadenas à gauche de l'adresse, puis « Autorisations », et mettez Micro sur « Autoriser ». Rechargez ensuite la page et cliquez de nouveau sur le bouton.",
+      micOrdi: "Le micro est bloqué. Cliquez sur l'icône à gauche de l'adresse (cadenas ou réglages), mettez Micro sur « Autoriser », puis rechargez la page et cliquez de nouveau sur le bouton.",
+      camPremier: "Activez d'abord votre caméra.",
+      micErr: "Impossible d'accéder au micro. Vérifiez qu'un micro est branché et autorisé, puis réessayez.",
+      demarrage: "Impossible de démarrer l'entrevue. Vérifiez votre connexion et l'accès au micro, puis réessayez.",
+    },
+    en: {
+      bienvenue: "Welcome!", comment: "How it works", avecQui: "Who you will be talking to", reussir: "Tips for success",
+      avecQuiTexte: "The pre-interview is done with our <strong>interview assistant</strong>, an artificial intelligence. Speak to it naturally, as you would on a phone call. The conversation is recorded so our recruiting team can listen to it.",
+      conseil1: "Sit in a quiet place, with a headset or earphones if possible.",
+      conseil2: "Use a computer or a phone with a microphone, preferably in Chrome.",
+      conseil3: "<strong>Your camera must stay on for the whole interview</strong>: it is used to confirm your identity. Be presentable.",
+      conseil4: "Answer with <strong>concrete examples from your own experience</strong>.",
+      conseil5: "Take your time: there is no time limit to think before you answer.",
+      delai: "<strong>Important: once you start the interview, you have 24 hours to complete it in full</strong> (all parts). After that, your application cannot be considered. Plan enough time before you start.",
+      pret: "When you are ready, turn on your camera, then click the button and allow access to the microphone.",
+      continuer: "Continue · Continuer", merci: "Thank you! Merci !",
+      camOk: "Camera on ✓", camMsg: "The camera is required for the interview.", camBtn: "Turn on my camera",
+      camErr: "Unable to turn on the camera. Allow it in your browser (icon to the left of the address), then try again.",
+      etape: (k, label) => `Part ${k} · ${label}`, termine: "Done", entrevueTerminee: "Interview complete",
+      partieSur: (n, nb) => `Part ${n} of ${nb}`, bonjour: (p) => `Welcome, ${p}!`,
+      environ: (m) => `about ${m} minutes`, commencer: (x) => `Start part 1 (${x.label})`,
+      partieFinie: (n) => `Part ${n} complete, thank you!`,
+      rappel: (d) => `Reminder: you have until <strong>${d}</strong> (your device's time) to complete the interview.`, locale: "en-CA", deuxPoints: ": ",
+      lienExpire: "This interview link has expired. Reply to the invitation email to receive a new one.",
+      close: "The connection was interrupted again. This part is closed with the answers already given.",
+      reprendre: (n) => `The connection was interrupted. Click the button to resume part ${n}.`,
+      reprendreDebut: (n) => `The connection was interrupted. Click the button to restart part ${n} from the beginning.`,
+      microMuet: (n) => `We cannot hear you. Check that your microphone is plugged in and allowed (icon to the left of the address), then click the button to restart part ${n}.`,
+      reseau: "The connection was interrupted. Check your Internet connection, then click the button to resume.",
+      instant: "One moment…", enCours: "Interview in progress · speak naturally", connexion: "Connecting…",
+      technique: "A technical problem occurred. Reload the page to resume.",
+      micIphone: "Your microphone is blocked. On iPhone: tap \"aA\" to the left of the address, then \"Website Settings\", and set Microphone to \"Allow\". Then reload the page and click the button again.",
+      micAndroid: "Your microphone is blocked. On Android: tap the padlock to the left of the address, then \"Permissions\", and set Microphone to \"Allow\". Then reload the page and click the button again.",
+      micOrdi: "Your microphone is blocked. Click the icon to the left of the address (padlock or settings), set Microphone to \"Allow\", then reload the page and click the button again.",
+      camPremier: "Turn on your camera first.",
+      micErr: "Unable to access the microphone. Check that a microphone is plugged in and allowed, then try again.",
+      demarrage: "Unable to start the interview. Check your connection and microphone access, then try again.",
+    },
+  };
+  const t = (k) => T[L][k];
+  function choisirLangue() {
+    L = fiche.langue_page === "en" || fiche.langue_page === "fr" ? fiche.langue_page : /^(anglais|english)$/i.test(fiche.parties[0]?.langue || "") ? "en" : "fr";
+    document.documentElement.lang = L;
+    if (L === "en") document.title = "Interview · Simplicom Group";
+    document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t(el.dataset.t); });
+  }
+
   const ECRANS = ["chargement", "accueil", "transition", "fin", "erreurLien"];
   const ecran = (id) => {
     ECRANS.forEach(e => $(e).classList.toggle("cache", e !== id));
@@ -163,7 +242,7 @@
       $("video").srcObject = flux; $("camera").classList.add("on");
       $("goAccueil").disabled = false; $("goTransition").disabled = false; $("camMsg").textContent = "";
     } catch (e) {
-      $("camMsg").textContent = "Impossible d'activer la caméra. Autorisez-la dans votre navigateur (icône à gauche de l'adresse), puis réessayez.";
+      $("camMsg").textContent = t("camErr");
     }
   }
   function arreteCamera() { clearInterval(minuterie); if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; }
@@ -204,38 +283,38 @@
     fiche.parties.forEach((x, k) => {
       const d = document.createElement("div");
       d.className = "etape" + (k + 1 === courante ? " active" : k + 1 < courante ? " fait" : "");
-      d.textContent = `Partie ${k + 1} · ${x.label}`; box.appendChild(d);
+      d.textContent = t("etape")(k + 1, x.label); box.appendChild(d);
     });
     const f = document.createElement("div");
-    f.className = "etape" + (courante > nb ? " active" : ""); f.textContent = "Terminé"; box.appendChild(f);
+    f.className = "etape" + (courante > nb ? " active" : ""); f.textContent = t("termine"); box.appendChild(f);
     // Barre : parties terminées sur le total
     const faites = Math.min(courante - 1, nb), pct = Math.round(100 * faites / nb);
     $("progres").classList.remove("cache");
     $("rempli").style.width = pct + "%";
-    $("progresEtape").textContent = courante > nb ? "Entrevue terminée" : `Partie ${courante} sur ${nb}`;
+    $("progresEtape").textContent = courante > nb ? t("entrevueTerminee") : t("partieSur")(courante, nb);
     $("progresPct").textContent = `${pct} %`;
   }
 
   function montreAccueil(prenom) {
-    $("bonjour").textContent = `Bienvenue, ${prenom} !`;
+    $("bonjour").textContent = t("bonjour")(prenom);
     $("intro").innerHTML = fiche.intro_html;
     $("introAutre").textContent = fiche.intro_autre_langue || "";
     const ol = $("parcours"); ol.innerHTML = "";
     fiche.parties.forEach((x) => {
       const li = document.createElement("li");
-      li.innerHTML = `<strong>${x.titre} · ${x.duree_texte || `environ ${x.duree_min} minutes`}.</strong> ${x.contenu}`;
+      li.innerHTML = `<strong>${x.titre} · ${x.duree_texte || t("environ")(x.duree_min)}.</strong> ${x.contenu}`;
       ol.appendChild(li);
     });
     const li = document.createElement("li"); li.innerHTML = fiche.suite_html; ol.appendChild(li);
-    $("goAccueil").textContent = `Commencer la partie 1 (${fiche.parties[0].langue})`;
+    $("goAccueil").textContent = t("commencer")(fiche.parties[0]);
     etapes(1); ecran("accueil");
   }
 
   function montreTransition(n) {
     const x = fiche.parties[n - 1];
-    $("transTitre").textContent = `Partie ${n - 1} terminée, merci !`;
-    $("transTexte").innerHTML = `<strong>Partie ${n} sur ${nb} : ${x.titre.replace(/^Partie \d+, /, "")}, ${x.duree_texte || `environ ${x.duree_min} minutes`}.</strong> ${x.contenu}`;
-    $("transDelai").innerHTML = limite ? `Rappel : vous avez jusqu'au <strong>${new Date(limite).toLocaleString("fr-CA", { dateStyle: "long", timeStyle: "short" })}</strong> (heure de votre appareil) pour terminer l'entrevue.` : "";
+    $("transTitre").textContent = t("partieFinie")(n - 1);
+    $("transTexte").innerHTML = `<strong>${t("partieSur")(n, nb)}${t("deuxPoints")}${x.titre.replace(/^(Partie|Part) \d+, /, "")}, ${x.duree_texte || t("environ")(x.duree_min)}.</strong> ${x.contenu}`;
+    $("transDelai").innerHTML = limite ? t("rappel")(new Date(limite).toLocaleString(t("locale"), { dateStyle: "long", timeStyle: "short" })) : "";
     $("transDelai").style.display = limite ? "block" : "none";
     $("transAutre").textContent = x.transition_html || "";
     etapes(n); ecran("transition");
@@ -248,10 +327,10 @@
       const r = await fetch(`${MOTEUR}?${new URLSearchParams(lien)}`);
       const d = await r.json();
       if (!r.ok) {
-        if (d.erreur === "lien_expire") $("msgErreur").textContent = "Ce lien d'entrevue a expiré. Répondez au courriel d'invitation pour en recevoir un nouveau.";
+        if (d.erreur === "lien_expire") $("msgErreur").innerHTML = T.fr.lienExpire + `<br><span class="petit">${T.en.lienExpire}</span>`;
         return ecran("erreurLien");
       }
-      fiche = d.poste; nb = fiche.parties.length; limite = d.limite;
+      fiche = d.poste; nb = fiche.parties.length; limite = d.limite; choisirLangue();
       if (d.partie_suivante === 0) return montreFin();
       partie = d.partie_suivante;
       if (partie === 1) montreAccueil(d.prenom); else montreTransition(partie);
@@ -266,7 +345,7 @@
   function partieSuivante() { if (partie < nb) { partie += 1; montreTransition(partie); } else montreFin(); }
   function reprise(msg) {
     if (partie === 1) ecran("accueil"); else montreTransition(partie);
-    if (partie > 1) $("transTitre").textContent = `Partie ${partie} sur ${nb}`;
+    if (partie > 1) $("transTitre").textContent = t("partieSur")(partie, nb);
     $("goAccueil").disabled = !flux; $("goTransition").disabled = !flux;
     $("err").textContent = msg;
   }
@@ -283,10 +362,10 @@
     } catch (e) {}
     if (suite === "passer") {
       partieSuivante();
-      $("err").textContent = "La connexion a de nouveau été interrompue. Cette partie est terminée avec les réponses déjà données.";
+      $("err").textContent = t("close");
       return;
     }
-    reprise(`La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie}.`);
+    reprise(t("reprendre")(partie));
   }
 
   // ---- Plateforme maison (ElevenLabs Agents), recette validée par JP le 31 déc. 2026 ----
@@ -307,19 +386,19 @@
     const raison = !connecteLe ? "aucune_connexion" : microMuet ? "micro" : (r === "agent" || raccrochageVoulu) ? "agent" : r === "user" ? "page" : r === "error" ? "erreur" : "coupure";
     connecteLe = null;
     const conversation_id = convId; convId = null;
-    $("statut").textContent = "Un instant…";
+    $("statut").textContent = t("instant");
     try {
       const rep = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "fin_tentative", partie, conversation_id, raison, duree_s }) });
       const d = await rep.json();
       if (d.suite === "partie_suivante") {
         partieSuivante();
-        if (d.incomplete) $("err").textContent = "La connexion a de nouveau été interrompue. Cette partie est terminée avec les réponses déjà données.";
+        if (d.incomplete) $("err").textContent = t("close");
         return;
       }
-      if (raison === "micro") return reprise(`Nous ne vous entendons pas. Vérifiez que votre micro est branché et autorisé (icône à gauche de l'adresse), puis cliquez sur le bouton pour recommencer la partie ${partie}.`);
-      reprise(`La connexion a été interrompue. Cliquez sur le bouton pour reprendre la partie ${partie} depuis le début.`);
+      if (raison === "micro") return reprise(t("microMuet")(partie));
+      reprise(t("reprendreDebut")(partie));
     } catch (e) {
-      reprise("La connexion a été interrompue. Vérifiez votre connexion Internet, puis cliquez sur le bouton pour reprendre.");
+      reprise(t("reseau"));
     }
   }
   async function demarreMaison(Conversation, d) {
@@ -332,7 +411,7 @@
       dynamicVariables: d.variables || {},
       onConnect: (x) => {
         connecteLe = Date.now(); convId = convId || x?.conversationId || null;
-        $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000);
+        $("statut").textContent = t("enCours"); verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000);
         fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "debut_tentative", conversation_id: convId }) }).catch(() => {});
         minuterieMicro = setTimeout(() => { if (!entendu && session && !finie) { microMuet = true; try { session?.endSession(); } catch (e) {} } }, MICRO_S * 1000);
       },
@@ -354,7 +433,7 @@
       onDisconnect: (details) => finTentative(details),
       // Filet de sécurité si onDisconnect ne vient pas (comme pour Talkpush) : on laisse d'abord la chance à onDisconnect
       onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") setTimeout(() => finTentative(), 1500); },
-      onError: (e) => { $("err").textContent = "Un problème technique est survenu. Rechargez la page pour reprendre."; console.error(e); },
+      onError: (e) => { $("err").textContent = t("technique"); console.error(e); },
     });
     if (!convId && session?.getId) convId = session.getId();
   }
@@ -365,38 +444,38 @@
     try { const st = await navigator.permissions?.query({ name: "microphone" }); if (st?.state === "denied") refuse = true; } catch (e) {}
     if (!refuse) return null;
     const ua = navigator.userAgent;
-    if (/iPhone|iPad|iPod/.test(ua)) return "Le micro est bloqué. Sur iPhone : touchez « aA » à gauche de l'adresse, puis « Réglages du site web », et mettez Micro sur « Autoriser ». Rechargez ensuite la page et cliquez de nouveau sur le bouton.";
-    if (/Android/.test(ua)) return "Le micro est bloqué. Sur Android : touchez le cadenas à gauche de l'adresse, puis « Autorisations », et mettez Micro sur « Autoriser ». Rechargez ensuite la page et cliquez de nouveau sur le bouton.";
-    return "Le micro est bloqué. Cliquez sur l'icône à gauche de l'adresse (cadenas ou réglages), mettez Micro sur « Autoriser », puis rechargez la page et cliquez de nouveau sur le bouton.";
+    if (/iPhone|iPad|iPod/.test(ua)) return t("micIphone");
+    if (/Android/.test(ua)) return t("micAndroid");
+    return t("micOrdi");
   }
 
   async function demarre(btn) {
     $("err").textContent = "";
-    if (!flux) { $("err").textContent = "Activez d'abord votre caméra."; return; }
+    if (!flux) { $("err").textContent = t("camPremier"); return; }
     btn.disabled = true; finie = false;
     // Vérification du micro AVANT l'appel : un micro refusé ne donne pas d'erreur claire une fois l'appel lancé (1er janv. 2027)
     try { const m = await navigator.mediaDevices.getUserMedia({ audio: true }); m.getTracks().forEach((t) => t.stop()); }
-    catch (e) { btn.disabled = false; $("err").textContent = (await messageMicro(e)) ?? "Impossible d'accéder au micro. Vérifiez qu'un micro est branché et autorisé, puis réessayez."; return; }
+    catch (e) { btn.disabled = false; $("err").textContent = (await messageMicro(e)) ?? t("micErr"); return; }
     try {
       const r = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, partie }) });
       const d = await r.json();
       if (d.partie_close) { btn.disabled = false; return partieSuivante(); }
       if (!r.ok || !d.token) throw new Error(d.erreur || "serveur");
       if (d.limite) limite = d.limite;
-      ecran(null); $("direct").classList.add("on"); $("statut").textContent = "Connexion…";
+      ecran(null); $("direct").classList.add("on"); $("statut").textContent = t("connexion");
       const { Conversation } = await SDK[d.fournisseur === "maison" ? "maison" : "talkpush"]();
       if (d.fournisseur === "maison") return await demarreMaison(Conversation, d);
       session = await Conversation.startSession({
         conversationToken: d.token,
-        onConnect: () => { connecteLe = Date.now(); $("statut").textContent = "Entrevue en cours · parlez naturellement"; verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000); },
+        onConnect: () => { connecteLe = Date.now(); $("statut").textContent = t("enCours"); verif(); clearInterval(minuterie); minuterie = setInterval(verif, 120000); },
         onDisconnect: (d) => finPartie(d?.reason),
         // Filet de sécurité si onDisconnect ne vient pas : on laisse d'abord la chance à onDisconnect de donner la raison
         onStatusChange: (s) => { if ((s?.status ?? s) === "disconnected") setTimeout(() => finPartie(), 1500); },
-        onError: (e) => { $("err").textContent = "Un problème technique est survenu. Rechargez la page pour reprendre."; console.error(e); },
+        onError: (e) => { $("err").textContent = t("technique"); console.error(e); },
       });
     } catch (e) {
       $("direct").classList.remove("on"); ecran(partie === 1 ? "accueil" : "transition"); btn.disabled = false;
-      $("err").textContent = (await messageMicro(e)) ?? "Impossible de démarrer l'entrevue. Vérifiez votre connexion et l'accès au micro, puis réessayez.";
+      $("err").textContent = (await messageMicro(e)) ?? t("demarrage");
       console.error(e);
     }
   }
