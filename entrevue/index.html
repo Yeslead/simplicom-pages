@@ -374,6 +374,9 @@
     $("err").textContent = "";
     if (!flux) { $("err").textContent = "Activez d'abord votre caméra."; return; }
     btn.disabled = true; finie = false;
+    // Vérification du micro AVANT l'appel : un micro refusé ne donne pas d'erreur claire une fois l'appel lancé (1er janv. 2027)
+    try { const m = await navigator.mediaDevices.getUserMedia({ audio: true }); m.getTracks().forEach((t) => t.stop()); }
+    catch (e) { btn.disabled = false; $("err").textContent = (await messageMicro(e)) ?? "Impossible d'accéder au micro. Vérifiez qu'un micro est branché et autorisé, puis réessayez."; return; }
     try {
       const r = await fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, partie }) });
       const d = await r.json();
