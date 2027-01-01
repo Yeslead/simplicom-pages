@@ -180,16 +180,21 @@
 
   // Contrôle d'intégrité : si le candidat quitte la page pendant l'appel (autre onglet, autre fenêtre, autre application),
   // on note le moment et la durée, puis on prend une capture à son retour. Rien n'est affiché au candidat.
-  let partiLe = null, partiA = 0;
-  function quitte() { if (connecteLe && !partiLe) { partiLe = Date.now(); partiA = (partiLe - connecteLe) / 1000; } }
-  function revient() {
-    if (!partiLe) return;
-    const duree_s = (Date.now() - partiLe) / 1000, a_s = partiA;
+  // Bogue B-007 (1er janv. 2027) : la sortie est attribuée à la partie où le candidat est PARTI (pas celle où il revient),
+  // et la durée s'arrête à la fin de l'appel (le temps passé ailleurs après la fin de l'appel ne compte pas).
+  let partiLe = null, partiA = 0, partiPartie = 0;
+  function quitte() { if (connecteLe && !partiLe) { partiLe = Date.now(); partiA = (partiLe - connecteLe) / 1000; partiPartie = partie; } }
+  function noterSortie(finMs) {
+    if (!partiLe) return false;
+    const duree_s = (finMs - partiLe) / 1000, a_s = partiA, p = partiPartie;
     partiLe = null;
-    if (duree_s < 1) return;
-    fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "onglet", partie, a_s, duree_s }) }).catch(() => {});
-    if (connecteLe) verif();
+    if (duree_s < 1) return false;
+    fetch(MOTEUR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lien, action: "onglet", partie: p, a_s, duree_s }) }).catch(() => {});
+    return true;
   }
+  function revient() { if (noterSortie(Date.now()) && connecteLe) verif(); }
+  // Fin de l'appel pendant que le candidat est ailleurs : on arrête le compte à ce moment
+  function finAppelPendantSortie() { noterSortie(Date.now()); }
   document.addEventListener("visibilitychange", () => document.hidden ? quitte() : revient());
   window.addEventListener("blur", quitte);
   window.addEventListener("focus", revient);
@@ -266,7 +271,7 @@
     $("err").textContent = msg;
   }
   async function finPartie(raison) {
-    if (finie) return; finie = true; session = null; clearInterval(minuterie);
+    if (finie) return; finie = true; session = null; clearInterval(minuterie); finAppelPendantSortie();
     $("direct").classList.remove("on");
     const duree = connecteLe ? (Date.now() - connecteLe) / 1000 : 0;
     connecteLe = null;
@@ -295,7 +300,7 @@
   let entendu = false, microMuet = false, minuterieMicro = null;
   const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, " ").replace(/\s+/g, " ");
   async function finTentative(details) {
-    if (finie) return; finie = true; session = null; clearInterval(minuterie); clearTimeout(minuterieFin); clearTimeout(minuterieMicro);
+    if (finie) return; finie = true; session = null; clearInterval(minuterie); clearTimeout(minuterieFin); clearTimeout(minuterieMicro); finAppelPendantSortie();
     $("direct").classList.remove("on");
     const duree_s = connecteLe ? Math.round((Date.now() - connecteLe) / 1000) : 0;
     const r = details?.reason;
@@ -354,6 +359,17 @@
     if (!convId && session?.getId) convId = session.getId();
   }
 
+  // Micro bloqué par le navigateur : on dit exactement comment le réautoriser, selon l'appareil (1er janv. 2027)
+  async function messageMicro(err) {
+    let refuse = err?.name === "NotAllowedError" || /not ?allowed|permission|denied/i.test(String(err?.message || ""));
+    try { const st = await navigator.permissions?.query({ name: "microphone" }); if (st?.state === "denied") refuse = true; } catch (e) {}
+    if (!refuse) return null;
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua)) return "Le micro est bloqué. Sur iPhone : touchez « aA » à gauche de l'adresse, puis « Réglages du site web », et mettez Micro sur « Autoriser ». Rechargez ensuite la page et cliquez de nouveau sur le bouton.";
+    if (/Android/.test(ua)) return "Le micro est bloqué. Sur Android : touchez le cadenas à gauche de l'adresse, puis « Autorisations », et mettez Micro sur « Autoriser ». Rechargez ensuite la page et cliquez de nouveau sur le bouton.";
+    return "Le micro est bloqué. Cliquez sur l'icône à gauche de l'adresse (cadenas ou réglages), mettez Micro sur « Autoriser », puis rechargez la page et cliquez de nouveau sur le bouton.";
+  }
+
   async function demarre(btn) {
     $("err").textContent = "";
     if (!flux) { $("err").textContent = "Activez d'abord votre caméra."; return; }
@@ -377,7 +393,7 @@
       });
     } catch (e) {
       $("direct").classList.remove("on"); ecran(partie === 1 ? "accueil" : "transition"); btn.disabled = false;
-      $("err").textContent = "Impossible de démarrer l'entrevue. Vérifiez votre connexion et l'accès au micro, puis réessayez.";
+      $("err").textContent = (await messageMicro(e)) ?? "Impossible de démarrer l'entrevue. Vérifiez votre connexion et l'accès au micro, puis réessayez.";
       console.error(e);
     }
   }
